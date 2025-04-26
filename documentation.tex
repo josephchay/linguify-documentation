@@ -19,34 +19,48 @@ should not be used}
 %\thanks{Identify applicable funding agency here. If none, delete this.}
 }
 
-\author{\IEEEauthorblockN{1\textsuperscript{st} Joseph Chay}
+\author{\IEEEauthorblockN{1\textsuperscript{st} First Surname}
 \IEEEauthorblockA{\textit{Department of Computer Science} \\
 \textit{University of Nottingham}\\
 City, Country \\
-hcyjc11@nottingham.edu.my}
+id@nottingham.edu.my}
 \and
-\IEEEauthorblockN{2\textsuperscript{nd} TinJet Leong}
+\IEEEauthorblockN{2\textsuperscript{nd} First Surname}
 \IEEEauthorblockA{\textit{Department of Computer Science} \\
 \textit{Universsity of Nottingham}\\
 City, Country \\
-hcyjc11@nottingham.edu.my}
+id@nottingham.edu.my}
 }
 
 \maketitle
 
 \begin{abstract}
-This document is a model and instructions for \LaTeX.
-This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
-or Math in Paper Title or Abstract.
+As autonomous systems become essential in augmented decision-making across the workforce,
+the future of industry, commercial, and public services is moving decisively toward full AI implementation—particularly in call centers—where artificial intelligence not only replaces but outperforms human agents by independently managing tasks, adapting in real time, and delivering faster, more consistent decision support without the limitations of human variability or collaboration.
 \end{abstract}
 
 \begin{IEEEkeywords}
 component, formatting, style, styling, insert.
 \end{IEEEkeywords}
 
-\section{Introduction}
-This document is a model and instructions for \LaTeX.
-Please observe the conference page limits. For more information about how to become an IEEE Conference author or how to write your paper, please visit   IEEE Conference Author Center website: https://conferences.ieeeauthorcenter.ieee.org/.
+\section{Introduction}\label{sec:introduction}
+
+Neural text-to-speech (TTS) synthesis has advanced significantly in recent years, surpassing traditional concatenative and statistical parametric methods in quality and naturalness. Recent research has focused on zero-shot TTS models capable of synthesizing speech for any speaker by imitating the timbre, prosody, and style of reference speech. These models, leveraging large-scale training data, can achieve synthesis quality nearly indistinguishable from human speech.
+
+Current zero-shot TTS models can be broadly categorized into three approaches: codec language models, feature diffusion models, and hybrid systems. Codec language models use speech codecs to extract discrete representations and employ autoregressive or masked language models to predict speech tokens, which are then synthesized via codec vocoders. Feature diffusion models, inspired by advances in image generation, have been introduced into non-autoregressive speech synthesis, using denoising diffusion or flow matching techniques. Hybrid systems combine text-to-codec language models with codec-to-feature diffusion models, leveraging the strengths of both approaches to achieve high diversity, prosody consistency, and speech quality.
+
+Despite these advances, contemporary zero-shot TTS models predominantly operate in non-streaming (offline) mode, requiring complete input text and synthesis of entire utterances before returning waveforms. This results in high latency that negatively impacts user experience in applications such as voice chat. While streaming synthesis has been explored for language model-based zero-shot TTS, diffusion-based models and hybrid systems lack well-established streaming solutions, creating a significant gap in real-time interactive speech synthesis capabilities.
+
+In this paper, we introduce Linguify, a streaming zero-shot TTS model that builds upon our previous work while addressing the limitations of existing approaches. Linguify achieves human-parity naturalness, minimal response latency, and virtually lossless synthesis quality in streaming mode through several key innovations:
+
+\begin{itemize}
+\item Unification of streaming and non-streaming synthesis within a single framework, incorporating a unified text-speech language model and chunk-aware causal flow matching model that enables lossless streaming synthesis compared to offline mode.
+\item Simplification of the language model architecture by removing the text encoder and speaker embedding, allowing pre-trained textual large language models (LLMs) to serve as the backbone, thereby enhancing context understanding.
+\item Replacement of vector quantization (VQ) in the speech tokenizer with finite scalar quantization (FSQ), improving codebook utilization and capturing more speech information.
+\item Enhancement of instructed TTS capability to support more instructions, including emotion, accent, role style, and fine-grained control, with instruction and zero-shot capabilities integrated into a single model for more versatile and vivid synthesis.
+\end{itemize}
+
+Through these systematic modifications and optimizations, Linguify loosens deployment requirements, enabling a single model to support both streaming and non-streaming synthesis. The chunk-aware flow matching design can also be applied to non-autoregressive TTS models, suggesting potential for streaming non-autoregressive models. Additionally, our upgraded instructed TTS capacity provides a more powerful and user-friendly approach for generating diverse speech outputs.
 
 \subsection{Maintaining the Integrity of the Specifications}
 
@@ -58,7 +72,7 @@ and others are deliberate, using specifications that anticipate your paper
 as one part of the entire proceedings, and not as an independent document. 
 Please do not revise any of the current designations.
 
-\section{Prepare Your Paper Before Styling}
+\section{Literature Review}\label{sec:literature-review}
 Before you begin to format your paper, first write and save the content as a 
 separate text file. Complete all content and organizational editing before 
 formatting. Please note sections \ref{AA} to \ref{FAT} below for more information on 
@@ -67,6 +81,19 @@ proofreading, spelling and grammar.
 Keep your text and graphic files separate until after the text has been 
 formatted and styled. Do not number text heads---{\LaTeX} will do that 
 for you.
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Text-to-Speech Architecture}
+\label{subsec:text-to-speech-model}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/pipeline}
+	\caption{An overview of CosyVoice 2. (a) demonstrates the supervised speech tokenizer, where dashed modules are only used at the training stage. (b) is a unified text-speech language model for streaming and non-streaming synthesis. Dashed lines indicate the autoregressive decoding at the inference stage. (c) illustrates the causal flow matching model conditioning on a speaker embedding $\mathbf{v}$, semantic tokens $\mu$, masked speech features $\tilde{X}$ and intermediate state $X_t$ at timestep $t$ on the probabilistic density path.}
+    \label{fig:pipeline}
+\end{figure}
 
 \subsection{Abbreviations and Acronyms}\label{AA}
 Define abbreviations and acronyms the first time they are used in the text, 

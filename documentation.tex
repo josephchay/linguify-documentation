@@ -9,6 +9,8 @@
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontaxes}
 
 \begin{document}
 
@@ -25,49 +27,98 @@ hcyjc11@nottingham.edu.my}
 \and
 \IEEEauthorblockN{Leong Tin Jet}
 \IEEEauthorblockA{\textit{Department of Computer Science} \\
-\textit{Universsity of Nottingham}\\
+\textit{University of Nottingham}\\
 hcytl1@nottingham.edu.my}
 }
 
 \maketitle
 
 \begin{abstract}
-As autonomous systems become essential in augmented decision-making across the workforce,
-the future of industry, commercial, and public services is moving decisively toward full AI
-implementation-particularly in call centers-where artificial intelligence not only replaces but outperforms
-human agents by independently managing tasks, adapting in real time, and delivering faster,
-more consistent decision support without the limitations of human variability or collaboration.
+    As autonomous systems become essential in augmented decision-making across the workforce,
+    the future of industry, commercial, and public services is moving decisively toward full AI
+    implementation-particularly in call centers-where artificial intelligence not only replaces but outperforms
+    human agents by independently managing tasks, adapting in real time, and delivering faster,
+    more consistent decision support without the limitations of human variability or collaboration.
 \end{abstract}
 
 \begin{IEEEkeywords}
 component, formatting, style, styling, insert.
 \end{IEEEkeywords}
 
-\section{Introduction}
+\section{Introduction}\label{sec:introduction}
 
-\subsection{Background and Problem}
-Neural text-to-speech (TTS) has advanced significantly \cite{wang2017tacotron, shen2018natural, ren2021fastspeech2}, with zero-shot models now capable of imitating any speaker's voice \cite{wang2023neural}. Current approaches include codec language models \cite{zeghidour2022soundstream}, diffusion models \cite{ho2020denoising}, and hybrid systems \cite{ju2024naturalspeech3}. Despite their quality, these models operate in non-streaming mode, causing high latency that compromises user experience in interactive applications \cite{hurst2024gpt}. While streaming solutions exist for language model-based TTS \cite{dang2024livespeech}, diffusion-based and hybrid models lack effective streaming capabilities.
+\subsection{Background and Motivation}
+\label{subsec:background-and-motivation}
 
-\subsection{Solution and Contributions}
-CosyVoice 2 addresses these limitations through:
+Neural text-to-speech (TTS) has evolved from basic models to zero-shot systems capable of imitating any speaker's voice \cite{wang2023neural}.
+Current approaches include codec language models \cite{defossez2023high}, feature diffusion models \cite{ho2020denoising},
+and hybrid systems \cite{ju2024naturalspeech3}.
+For multi-modal large language models, speech synthesis latency directly impacts interactive user experience.
+
+\subsection{Limitations of State-of-the-Arts}
+\label{subsec:limitations-of-state-of-the-arts}
+
+Despite their quality, existing TTS models predominantly operate in non-streaming (offline) mode, requiring complete text input before synthesis begins \cite{zhang2023speechgpt}. This causes high latency in interactive applications. While streaming has been explored for language model-based TTS \cite{dang2024livespeech}, diffusion-based and hybrid systems lack effective streaming solutions.
+
+\subsection{Research Objectives}
+\label{subsec:research-objectives}
+
+This work addresses a critical question: How can streaming speech synthesis achieve quality parity with offline systems while maintaining minimal latency? The goal is to develop a unified framework that eliminates the traditional quality-latency tradeoff in real-time speech synthesis.
+
+\subsection{Contributions}
+\label{subsec:contributions}
+
+Linguify makes four significant contributions:
 \begin{itemize}
-\item A unified framework for streaming and non-streaming synthesis that achieves lossless streaming quality compared to offline mode
-\item Simplified architecture leveraging pre-trained LLMs as the backbone
-\item Finite scalar quantization (FSQ) replacement for vector quantization, improving codebook utilization
-\item Enhanced instructed TTS capacity for emotion, accent, and fine-grained control
+\item A unified framework for streaming and non-streaming synthesis, enabling lossless streaming quality
+\item Simplified LM architecture leveraging pre-trained LLMs for enhanced context understanding
+\item Finite scalar quantization replacing vector quantization, achieving full codebook utilization
+\item Integrated instruction-following capabilities supporting emotion, accent, role styles, and fine-grained control
 \end{itemize}
 
-These innovations enable human-parity synthesis with minimal latency in streaming mode across multiple languages.
+\section{Related Work}
+\label{sec:related-work}
 
-\section{Literature Review}\label{sec:literature-review}
-Before you begin to format your paper, first write and save the content as a 
-separate text file. Complete all content and organizational editing before 
-formatting. Please note sections \ref{AA} to \ref{FAT} below for more information on 
-proofreading, spelling and grammar.
+\subsection{Neural Text-to-Speech Systems}
+\label{subsec:neural-text-to-speech-systems}
 
-Keep your text and graphic files separate until after the text has been 
-formatted and styled. Do not number text heads---{\LaTeX} will do that 
-for you.
+Recent neural text-to-speech (TTS) systems have significantly outperformed traditional concatenative and statistical parametric methods \cite{wang2017tacotron, shen2018natural, ping2017deep, ping2019clarinet, ren2019fastspeech, li2019neural, ren2021fastspeech2}. These models have achieved high fidelity and naturalness for pre-defined specific speakers. Advancements in zero-shot TTS have enabled systems to synthesize speech for any speaker by imitating the timbre, prosody, and style of reference speech \cite{wang2023neural}.
+
+\subsection{Categories of Zero-Shot TTS Models}
+\label{subsec:categories-of-zero-shot-tts-models}
+
+Contemporary zero-shot TTS approaches fall into three main categories:
+
+\subsubsection{Codec Language Models}
+
+These models utilize speech codec models to extract discrete speech representations \cite{zeghidour2022soundstream, defossez2023high, du2024funcodec} and employ autoregressive \cite{wang2023neural, kharitonov2023speak, song2024ella, du2024chenpeng, xin2024rall, chen2024vall, han2024vall} or masked \cite{wang2024maskgct} language models to predict speech tokens.
+These tokens are then synthesized to waveforms via codec vocoders \cite{okamoto2023wavenext, siuzdak2024vocos}.
+Recent work has also explored continuous speech representations \cite{meng2024autoregressive}.
+Language model-based TTS can generate varied and prosody-consistent speech through autoregressive sampling.
+
+\subsubsection{Feature Diffusion Models}
+
+Inspired by advances in image generation, denoising diffusion \cite{ho2020denoising, song2021score} and flow matching models \cite{lipman2023flow} have been introduced into non-autoregressive (NAR) speech synthesis. Early diffusion-based TTS models required duration prediction for each text unit to address length disparities between text and speech features \cite{le2024voicebox, ju2024naturalspeech3, guo2024voiceflow, mehta2024matcha}. To improve natural prosody, cross-attention and Diffusion Transformers have been incorporated into NAR TTS models \cite{gao2023e3, lee2024ditto}. Recent research has developed simpler approaches for text-speech alignment in NAR TTS models, including E² TTS \cite{eskimez2024e2}, F5-TTS \cite{chen2024f5}, and Seed-TTS \cite{anastassiou2024seed}.
+
+\subsubsection{Hybrid Systems}
+
+Hybrid approaches combine text-to-codec language models with codec-to-feature diffusion models \cite{anastassiou2024seed, guo2024fireredtts}.
+In these systems, the language model addresses alignment between text and speech as well as utterance duration prediction,
+while the codec-to-feature diffusion model synthesizes speech features based on generated codec and other conditions.
+This combination leverages the strengths of both generative models to achieve high diversity, prosody consistency, and speech quality.
+
+\subsection{Streaming Speech Synthesis}
+\label{subsec:streaming-speech-synthesis}
+
+Despite advances in quality, most zero-shot TTS models operate in non-streaming (offline) mode,
+requiring complete input text and synthesizing the entire utterance before returning audio.
+This approach results in high latency that negatively impacts user experience in interactive applications
+like voice chat \cite{hurst2024gpt, zhang2023speechgpt}.
+
+Streaming synthesis has been explored for language model-based zero-shot TTS models \cite{dang2024livespeech, dang2024zero, lajszczak2024base, dekel2024speak},
+but diffusion-based TTS models and hybrid systems lack well-established streaming solutions.
+This limitation creates a significant gap in the field, as real-time, high-quality speech synthesis becomes
+increasingly important for conversational AI applications.
 
 \section{Methodology}
 \label{sec:methodology}
@@ -78,33 +129,94 @@ for you.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{images/pipeline}
-	\caption{An overview of CosyVoice 2. (a) demonstrates the supervised speech tokenizer, where dashed modules are only used at the training stage. (b) is a unified text-speech language model for streaming and non-streaming synthesis. Dashed lines indicate the autoregressive decoding at the inference stage. (c) illustrates the causal flow matching model conditioning on a speaker embedding $\mathbf{v}$, semantic tokens $\mu$, masked speech features $\tilde{X}$ and intermediate state $X_t$ at timestep $t$ on the probabilistic density path.}
+	\caption{Linguify Architecture Pipeline Flow. (a) demonstrates the supervised speech tokenizer,
+        where dashed modules are only used at the training stage.
+        (b) is a unified text-speech language model for streaming and non-streaming synthesis.
+        Dashed lines indicate the autoregressive decoding at the inference stage.
+        (c) illustrates the causal flow matching model conditioning on a speaker embedding $\mathbf{v}$,
+        semantic tokens $\mu$, masked speech features $\tilde{X}$ and intermediate state $X_t$
+        at timestep $t$ on the probabilistic density path.}
     \label{fig:pipeline}
 \end{figure}
 
-\subsection{Some Common Mistakes}\label{SCM}
+Our TTS architecture is pipelined by separating semantic and acoustic information in speech signals and modeling them independently.
+The speech generation process is defined as a progressive semantic decoding procedure where conditional information is incorporated gradually.
+Figure \ref{fig:pipeline} provides an overview of the complete architecture.
+
+\paragraph{Text Tokenizer}
+
+Linguify uses raw text as input, which is tokenized using a BPE-based text tokenizer.
+This approach eliminates the need for a frontend model that obtains phonemes via grapheme-to-phoneme (G2P) transformation,
+simplifying the data preprocessing workflow.
+The model learns pronunciation of words within various contexts in an end-to-end manner.
+Unlike tokenizers commonly used in textual LLMs, Linguify masks out one-to-many tokens to prevent pronunciations from becoming excessively long and to reduce corner cases caused by data sparsity. Specifically, if a BPE token encodes more than one Chinese character, it is masked out, and each character is encoded separately during tokenization. Other languages, such as English, Japanese, and Korean, are not subject to special handling.
+
+\paragraph{Supervised Semantic Speech Tokenizer}
+
+As shown in Figure \ref{fig:pipeline}(a), the system incorporates finite scalar quantization (FSQ) into the encoder of a SenseVoice-Large ASR model.
+During training, input speech $X$ passes through Encoder$_1$ to obtain intermediate representations.
+Encoder$_1$ consists of six Transformer blocks with rotary positional embedding \cite{su2024roformer}.
+The intermediate representations are fed into the FSQ module for quantization, and the quantized representations
+are passed through the remaining modules of SenseVoice-Large, including Encoder$_2$ and ASR Decoder,
+to predict the posterior probabilities of corresponding text tokens.
+
+In the FSQ module, the intermediate representations $H$ are first projected into a $D$-dimensional low-rank space, and the values of each dimension are quantized into $[-K, K]$ with the bounded round operation ROUND. The quantized low-rank representations $\bar{H}$ are then projected back into the original dimension $\hat{H}$ for the following modules:
+
+\begin{align}
+    \bar{H} &= \text{ROUND}(\text{Proj}_{\text{down}}(H)) \\
+    \hat{H} &= \text{Proj}_{\text{up}}(\bar{H})
+\end{align}
+
+During training, straight-through estimation is used to approximate the gradients of the FSQ module and Encoder$_1$.
+The speech token $\mu_i$ is obtained by calculating the index of quantized low-rank representation $\bar{h}_i$ in the $(2K + 1)$-ary system:
+
+\begin{equation}
+    \mu_i = \sum_{j=0}^{D-1} \bar{h}_{i,j} \cdot (2K + 1)^j
+\end{equation}
+
+The Encoder$_1$, low-rank projector of the FSQ module, bounded round operation, and index calculation together form the speech tokenizer for Linguify.
+This tokenizer operates at a token rate of 25 Hz, producing 25 speech tokens per second.
+
+\paragraph{Unified Text-Speech Language Model}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/unified-ts-lm}
+	\caption{Linguify Unified Text-Speech Languge Model for Streaming and Non-Streaming Synthesis}
+    \label{fig:unified-ts-lm}
+\end{figure}
+
+In Linguify, the pre-trained textual LLM, LLaMA 3.2B model \cite{touvron2023llama}, serves as the text-speech language model to generate speech tokens autoregressively with the input text as a prompt.
+Similar to other language models, the text-speech LM is trained in a next-token-prediction scheme as shown in Figure \ref{fig:pipeline}(b).
+
+Unlike the previous version, the speaker embedding is removed to avoid information leaking.
+This is important because such utterance-level vectors contain not only speaker identity but also language and paralanguage information,
+which can harm prosody naturalness and cross-lingual capability.
+Additionally, the text encoder from the previous version is abandoned, as the LLaMA 3.2B model is powerful
+enough to align text and speech tokens.
+
+The simplified architecture enables building a unified model for both streaming and non-streaming synthesis.
+The difference between these modes lies in the sequence construction for the language model:
+
 \begin{itemize}
-\item The word ``data'' is plural, not singular.
-\item The subscript for the permeability of vacuum $\mu_{0}$, and other common scientific constants, is zero with subscript formatting, not a lowercase letter ``o''.
-\item In American English, commas, semicolons, periods, question and exclamation marks are located within quotation marks only when a complete thought or name is cited, such as a title or full quotation. When quotation marks are used, instead of a bold or italic typeface, to highlight a word or phrase, punctuation should appear outside of the quotation marks. A parenthetical phrase or statement at the end of a sentence is punctuated outside of the closing parenthesis (like this). (A parenthetical sentence is punctuated within the parentheses.)
-\item A graph within a graph is an ``inset'', not an ``insert''. The word alternatively is preferred to the word ``alternately'' (unless you really mean something that alternates).
-\item Do not use the word ``essentially'' to mean ``approximately'' or ``effectively''.
-\item In your paper title, if the words ``that uses'' can accurately replace the word ``using'', capitalize the ``u''; if not, keep using lower-cased.
-\item Be aware of the different meanings of the homophones ``affect'' and ``effect'', ``complement'' and ``compliment'', ``discreet'' and ``discrete'', ``principal'' and ``principle''.
-\item Do not confuse ``imply'' and ``infer''.
-\item The prefix ``non'' is not a word; it should be joined to the word it modifies, usually without a hyphen.
-\item There is no period after the ``et'' in the Latin abbreviation ``et al.''.
-\item The abbreviation ``i.e.'' means ``that is'', and the abbreviation ``e.g.'' means ``for example''.
+
+\item For the Non-Streaming mode, the "start of sequence" token $S$, all text tokens, "turn of speech" token $T$, all speech tokens,
+and the "end of sequence" token $E$ are concatenated sequentially, as shown in the bottom of Figure \ref{fig:unified-ts-lm}.
+Ignore tokens indicate that their losses are excluded when minimizing the cross-entropy objective function.
+
+\item For the Streaming mode, text and speech tokens are mixed in a pre-defined ratio of $N:M$,
+meaning every $N$ text tokens are followed by $M$ speech tokens, as seen in the top of Figure \ref{fig:unified-ts-lm}.
+If the next token is a text token, the model predicts a filling token,
+indicating that the next $N$ text tokens should be concatenated at inference time.
+Once text tokens are exhausted, the "turn of speech" token $T$ and the remaining speech tokens are concatenated sequentially.
+
 \end{itemize}
 
-\section*{Acknowledgment}
-
-The preferred spelling of the word ``acknowledgment'' in America is without 
-an ``e'' after the ``g''. Avoid the stilted expression ``one of us (R. B. 
-G.) thanks $\ldots$''. Instead, try ``R. B. G. thanks$\ldots$''. Put sponsor 
-acknowledgments in the unnumbered footnote on the first page.
+By training the text-speech LM on both sequence types simultaneously,
+the system can perform streaming and non-streaming speech generation within a single unified model.
+In experiments, $N$ and $M$ are set to 5 and 15, respectively.
 
 \bibliographystyle{IEEEtran}
-\bibliography{bibliography}
+\bibliography{bibliography/bibliography}
 
 \end{document}

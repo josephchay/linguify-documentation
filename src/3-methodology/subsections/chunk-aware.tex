@@ -3,9 +3,14 @@
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\columnwidth]{3-methodology/figures/unified-ts-lm}
-	\caption{Linguify Unified Text-Speech Languge Model for Streaming and Non-Streaming Synthesis}
-    \label{fig:unified-ts-lm}
+    \includegraphics[width=\columnwidth]{3-methodology/figures/transformer-unet}
+	\caption{Transformer 1D U-Net Architecture.
+    Features an encoder path (left) that reduces spatial dimensions while increasing feature depth (16→32→64→128→256),
+    and a decoder path (right) that restores spatial information. Skip connections (\purplecirclesymbol) transfer feature maps between corresponding encoder
+    and decoder levels, preserving fine details critical for precise segmentation.
+    This design effectively combines contextual information and spatial precision for pixel-wise classification tasks.
+    }
+    \label{fig:transformer-unet}
 \end{figure}
 
 The system employs the Mel spectrogram as the acoustic feature with a frame rate of 50 Hz and a sampling rate of 24000 Hz.
@@ -31,10 +36,14 @@ field $\omega_t$, which is given by an ordinary differential equation (ODE):
     X_1 &\sim q(X)
 \end{align}
 
-A causal convolutional Transformer UNet is employed to learn the above ODE with the up-sampled token $\mu$, masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as the conditions:
+The causal convolutional Transformer 1D U-Net in Figure \ref{fig:transformer-unet} is employed to learn the above ODE with the up-sampled token $\mu$,
+masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as the conditions:
 
 \begin{equation}
-    \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta) = \text{UNet}_\theta\left(\phi^{\text{OT}}_t(X_0, X_1), t; v, \{\mu\}_{1:L}, \tilde{X}_1\right)
+    \begin{split}
+    \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta) &= \text{UNet}_\theta\big(\phi^{\text{OT}}_t(X_0, X_1), \\
+    &\quad t; v, \{\mu\}_{1:L}, \tilde{X}_1\big)
+    \end{split}
 \end{equation}
 
 During training, the masked Mel spectrogram is obtained by randomly masking out 70\% to 100\% of the final frames in $X_1$. For inference, it is provided by the Mel spectrogram extracted from the reference speech. By minimizing the L1 loss between the predicted and ground-truth ODE, the UNet parameters $\theta$ are optimized as follows:

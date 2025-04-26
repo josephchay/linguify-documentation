@@ -6,5 +6,8 @@ Presentation
 - https://www.grandviewresearch.com/industry-analysis/medical-automation-market
 
 Abstract and Introduction
-
 - Mention the term "zero-shot", "low-latency", "interruptible"
+
+Results
+- Benchmark comparison
+- Ablation Studies

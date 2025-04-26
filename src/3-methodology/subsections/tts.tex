@@ -35,7 +35,9 @@ The intermediate representations are fed into the FSQ module for quantization, a
 are passed through the remaining modules of SenseVoice-Large, including Encoder$_2$ and ASR Decoder,
 to predict the posterior probabilities of corresponding text tokens.
 
-In the FSQ module, the intermediate representations $H$ are first projected into a $D$-dimensional low-rank space, and the values of each dimension are quantized into $[-K, K]$ with the bounded round operation ROUND. The quantized low-rank representations $\bar{H}$ are then projected back into the original dimension $\hat{H}$ for the following modules:
+In the FSQ module, the intermediate representations $H$ are first projected into a $D$-dimensional low-rank space,
+and the values of each dimension are quantized into $[-K, K]$ with the bounded round operation ROUND.
+The quantized low-rank representations $\bar{H}$ are then projected back into the original dimension $\hat{H}$ for the following modules:
 
 \begin{align}
     \bar{H} &= \text{ROUND}(\text{Proj}_{\text{down}}(H)) \\
@@ -76,21 +78,19 @@ Linguify abandons this approach entirely.
 Instead, it leverages the LLaMA 3.2B model's \cite{touvron2023llama} inherent capabilities,
 which proves powerful enough to align text and speech tokens without additional encoding layers, resulting in a more streamlined architecture.
 
-The simplified architecture enables building a unified model for both streaming and non-streaming synthesis.
+Our refined architecture enables building a unified model for both streaming and non-streaming synthesis.
 The difference between these modes lies in the sequence construction for the language model:
 
 \begin{itemize}
+    \item For the Non-Streaming mode, the \enquote{start of sequence} token $S$, all text tokens, \enquote{turn of speech} token $T$, all speech tokens,
+    and the \enquote{end of sequence} token $E$ are concatenated sequentially, as shown in the bottom of Figure \ref{fig:unified-ts-lm}.
+    Ignore tokens indicate that their losses are excluded when minimizing the cross-entropy objective function.
 
-\item For the Non-Streaming mode, the \enquote{start of sequence} token $S$, all text tokens, \enquote{turn of speech} token $T$, all speech tokens,
-and the \enquote{end of sequence} token $E$ are concatenated sequentially, as shown in the bottom of Figure \ref{fig:unified-ts-lm}.
-Ignore tokens indicate that their losses are excluded when minimizing the cross-entropy objective function.
-
-\item For the Streaming mode, text and speech tokens are mixed in a pre-defined ratio of $N:M$,
-meaning every $N$ text tokens are followed by $M$ speech tokens, as seen in the top of Figure \ref{fig:unified-ts-lm}.
-If the next token is a text token, the model predicts a filling token,
-indicating that the next $N$ text tokens should be concatenated at inference time.
-Once text tokens are exhausted, the \enquote{turn of speech} token $T$ and the remaining speech tokens are concatenated sequentially.
-
+    \item For the Streaming mode, text and speech tokens are mixed in a pre-defined ratio of $N:M$,
+    meaning every $N$ text tokens are followed by $M$ speech tokens, as seen in the top of Figure \ref{fig:unified-ts-lm}.
+    If the next token is a text token, the model predicts a filling token,
+    indicating that the next $N$ text tokens should be concatenated at inference time.
+    Once text tokens are exhausted, the \enquote{turn of speech} token $T$ and the remaining speech tokens are concatenated sequentially.
 \end{itemize}
 
 By training the text-speech LM on both sequence types simultaneously,

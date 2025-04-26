@@ -1,6 +1,13 @@
 \subsection{Chunk-aware Flow Matching}
 \label{subsec:chunk-aware-flow-matching}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{3-methodology/figures/unified-ts-lm}
+	\caption{Linguify Unified Text-Speech Languge Model for Streaming and Non-Streaming Synthesis}
+    \label{fig:unified-ts-lm}
+\end{figure}
+
 The system employs the Mel spectrogram as the acoustic feature with a frame rate of 50 Hz and a sampling rate of 24000 Hz.
 Due to the frame-rate mismatch between speech tokens and Mel features,
 speech tokens are up-sampled with a ratio of two to match the frame rate of the Mel spectrogram.

@@ -28,7 +28,10 @@ A causal convolutional Transformer UNet is employed to learn the above ODE with 
 During training, the masked Mel spectrogram is obtained by randomly masking out 70\% to 100\% of the final frames in $X_1$. For inference, it is provided by the Mel spectrogram extracted from the reference speech. By minimizing the L1 loss between the predicted and ground-truth ODE, the UNet parameters $\theta$ are optimized as follows:
 
 \begin{equation}
-\theta = \arg\min_\theta \mathbb{E}_{p_0(X),q(X),t} \left\| \omega_t(\phi^{\text{OT}}_t(X_0, X_1)) - \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \mu, \tilde{X}_1, v) \right\|_1
+\begin{split}
+\theta = \arg\min_\theta \mathbb{E}_{p_0(X),q(X),t} \Big\| \omega_t(\phi^{\text{OT}}_t(X_0, X_1)) \\
+- \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \mu, \tilde{X}_1, v) \Big\|_1
+\end{split}
 \end{equation}
 
 During training, the timestep follows a uniform distribution $\mathcal{U}[0, 1]$.
@@ -42,7 +45,10 @@ The model is also trained on both conditional and non-conditional situations to 
 classifier-free guidance (CFG) \cite{ho2022classifier, nichol2021improved, le2024voicebox} at inference time:
 
 \begin{equation}
-\tilde{\nu}_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \Psi) = (1 + \beta) \cdot \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \Psi) - \beta \cdot \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta)
+\begin{split}
+\tilde{\nu}_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \Psi) &= (1 + \beta) \cdot \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \Psi) \\
+&- \beta \cdot \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta)
+\end{split}
 \end{equation}
 
 where $\Psi$ denotes the conditions $\{v, \mu, \tilde{X}_1\}$.

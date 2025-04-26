@@ -1,0 +1,12 @@
+\subsection{Streaming Speech Synthesis}
+\label{subsec:streaming-speech-synthesis}
+
+Despite advances in quality, most zero-shot TTS models operate in non-streaming (offline) mode,
+requiring complete input text and synthesizing the entire utterance before returning audio.
+This approach results in high latency that negatively impacts user experience in interactive applications
+like voice chat \cite{hurst2024gpt, zhang2023speechgpt}.
+
+Streaming synthesis has been explored for language model-based zero-shot TTS models \cite{dang2024livespeech, dang2024zero, lajszczak2024base, dekel2024speak},
+but diffusion-based TTS models and hybrid systems lack well-established streaming solutions.
+This limitation creates a significant gap in the field, as real-time, high-quality speech synthesis becomes
+increasingly important for conversational AI applications.

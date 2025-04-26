@@ -4,3 +4,7 @@ Appendix
 Presentation
 - Talk about out-of-subject information about AI. Address on how like the "back-office" revolutionized by AI thing.
 - https://www.grandviewresearch.com/industry-analysis/medical-automation-market
+
+Abstract and Introduction
+
+- Mention the term "zero-shot", "low-latency", "interruptible"

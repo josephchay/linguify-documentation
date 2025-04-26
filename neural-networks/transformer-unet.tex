@@ -1,0 +1,138 @@
+\documentclass[border=8pt, multi, tikz]{standalone}
+\usepackage{import}
+\subimport{./tikz-layers/}{init}
+\usetikzlibrary{positioning}
+
+\def\ConvColor{rgb:cyan,5;blue,2.5;white,3}
+\def\ConvReluColor{rgb:cyan,6;blue,3;white,2}
+\def\PoolColor{rgb:blue,4;black,0.3;white,0.5}
+\def\UnpoolColor{rgb:orange,4;red,2;white,1}
+\def\ConcatColor{rgb:green,4;yellow,3;white,2}
+\def\FcReluColor{rgb:violet,4;blue,2;white,2}
+\def\SoftmaxColor{rgb:green,5;blue,1;white,2}
+
+\newcommand{\copymidarrow}{\tikz \draw[-Stealth,line width =0.8mm,draw={rgb:blue,4;red,1;green,1;black,3}] (-0.3,0) -- ++(0.3,0);}
+
+\begin{document}
+\begin{tikzpicture}
+\tikzstyle{connection}=[ultra thick,every node/.style={sloped,allow upside down},draw=\edgecolor,opacity=0.7]
+\tikzstyle{copyconnection}=[ultra thick,every node/.style={sloped,allow upside down},draw={rgb:blue,4;red,1;green,1;black,3},opacity=0.7]
+
+% Encoder
+% conv1_1, conv1_2
+\pic[shift={(0,0,0)}] at (0,0,0) {RightBandedBox={name=cr1,%
+        xlabel={{"16","16"}},caption=L,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=10,width={2,2},depth=20}};
+% pool1
+\pic[shift={(1.2,-4,0)}] at (cr1-east) {Box={name=p1,%
+        fill=\PoolColor,opacity=0.6,height=8,width=1,depth=20}};
+
+% conv2_1, conv2_2
+\pic[shift={(0,0,0)}] at (p1-east) {RightBandedBox={name=cr2,%
+        xlabel={{"32","32"}},caption=L/2,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=8,width={3,3},depth=20}};
+% pool2
+\pic[shift={(1.2,-4,0)}] at (cr2-east) {Box={name=p2,%
+        fill=\PoolColor,opacity=0.6,height=6,width=1,depth=20}};
+
+% conv3_1, conv3_2
+\pic[shift={(0,0,0)}] at (p2-east) {RightBandedBox={name=cr3,%
+        xlabel={{"64","64"}},caption=L/4,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=6,width={4,4},depth=20}};
+% pool3
+\pic[shift={(1.2,-4,0)}] at (cr3-east) {Box={name=p3,%
+        fill=\PoolColor,opacity=0.6,height=4,width=1,depth=20}};
+
+% conv4_1, conv4_2, conv4_3
+\pic[shift={(0,0,0)}] at (p3-east) {RightBandedBox={name=cr4,%
+        xlabel={{"128","128"}},caption=L/8,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=4,width={5,5},depth=20}};
+% pool4
+\pic[shift={(1.2,-3,0)}] at (cr4-east) {Box={name=p4,%
+        fill=\PoolColor,opacity=0.6,height=2,width=1,depth=20}};
+
+% Bottleneck
+% conv5_1, conv5_2, conv5_3
+\pic[shift={(0,0,0)}] at (p4-east) {RightBandedBox={name=cr5,caption=L/16,%
+        xlabel={{"256","256"}},fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=2,width={7,7},depth=20}};
+
+% Decoder
+% unpool4
+\pic[shift={(0,0,0)}] at (cr5-east) {Box={name=up4,%
+        fill=\UnpoolColor,opacity=0.6,height=4,width=1,depth=20}};
+\pic[shift={(0,0,0)}] at (up4-east) {RightBandedBox={name=ucr4,%
+        xlabel={{"128","dummy"}},caption=L/8,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=4,width=5,depth=20}};
+\pic[shift={(0,3,0)}] at (ucr4-anchor) {Ball={name=cat4,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(1.4,0,0)}] at (cat4-east) {RightBandedBox={name=ucr4a,%
+        xlabel={{"128","128"}},caption=L/8,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=4,width={5,5},depth=20}};
+
+% unpool3
+\pic[shift={(0,0,0)}] at (ucr4a-east) {Box={name=up3,%
+        fill=\UnpoolColor,opacity=0.6,height=6,width=1,depth=20}};
+\pic[shift={(0,0,0)}] at (up3-east) {RightBandedBox={name=ucr3,%
+        xlabel={{"64","dummy"}},caption=L/4,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=6,width=4,depth=20}};
+\pic[shift={(0,4,0)}] at (ucr3-anchor) {Ball={name=cat3,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(1.5,0,0)}] at (cat3-east) {RightBandedBox={name=ucr3a,%
+        xlabel={{"64","64"}},caption=L/4,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=6,width={4,4},depth=20}};
+
+% unpool2
+\pic[shift={(0,0,0)}] at (ucr3a-east) {Box={name=up2,%
+        fill=\UnpoolColor,opacity=0.6,height=8,width=1,depth=20}};
+\pic[shift={(0,0,0)}] at (up2-east) {RightBandedBox={name=ucr2,%
+        xlabel={{"32","dummy"}},caption=L/2,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=8,width=3,depth=20}};
+\pic[shift={(0,4,0)}] at (ucr2-anchor) {Ball={name=cat2,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(1.8,0,0)}] at (cat2-east) {RightBandedBox={name=ucr2a,%
+        xlabel={{"32","32"}},caption=L/2,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=8,width={3,3},depth=20}};
+
+% unpool1
+\pic[shift={(0,0,0)}] at (ucr2a-east) {Box={name=up1,%
+        fill=\UnpoolColor,opacity=0.6,height=10,width=1,depth=20}};
+\pic[shift={(0,0,0)}] at (up1-east) {RightBandedBox={name=ucr1,%
+        xlabel={{"16","dummy"}},caption=L,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=10,width=2,depth=20}};
+\pic[shift={(0,4,0)}] at (ucr1-anchor) {Ball={name=cat1,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(2,0,0)}] at (cat1-east) {RightBandedBox={name=ucr1a,%
+        xlabel={{"16","16"}},caption=L,fill=\ConvColor,bandfill=\ConvReluColor,%
+        height=10,width={2,2},depth=20}};
+
+% Classifier
+\pic[shift={(2,0,0)}] at (ucr1a-east) {Box={name=out,caption=Softmax,%
+        zlabel=L,fill=\SoftmaxColor,height=10,width=1,depth=20}};
+
+% Draw connections
+\path (cr1-east) -- (p1-west|-cr1-west) coordinate[pos=0.5] (crp1-mid) ;
+\path (cr2-east) -- (p2-west|-cr2-west) coordinate[pos=0.5] (crp2-mid) ;
+\path (cr3-east) -- (p3-west|-cr3-west) coordinate[pos=0.5] (crp3-mid) ;
+\path (cr4-east) -- (p4-west|-cr4-west) coordinate[pos=0.5] (crp4-mid) ;
+
+\draw[connection](cr1-east)--node{\midarrow}(crp1-mid)--node{\midarrow}(p1-west-|crp1-mid)--node{\midarrow}(p1-west);
+\draw[connection](cr2-east)--node{\midarrow}(crp2-mid)--node{\midarrow}(p2-west-|crp2-mid)--node{\midarrow}(p2-west);
+\draw[connection](cr3-east)--node{\midarrow}(crp3-mid)--node{\midarrow}(p3-west-|crp3-mid)--node{\midarrow}(p3-west);
+\draw[connection](cr4-east)--node{\midarrow}(crp4-mid)--node{\midarrow}(p4-west-|crp4-mid)--node{\midarrow}(p4-west);
+
+\draw [connection]  (ucr1a-east) -- node {\midarrow} (out-west);
+
+\draw [copyconnection]  (cr4-east)  -- node {\copymidarrow} (cat4-west);
+\draw [copyconnection]  (cr3-east)  -- node {\copymidarrow} (cat3-west);
+\draw [copyconnection]  (cr2-east)  -- node {\copymidarrow} (cat2-west);
+\draw [copyconnection]  (cr1-east)  -- node {\copymidarrow} (cat1-west);
+
+\draw [copyconnection]  (cat4-east)  -- node {\copymidarrow} (ucr4a-west);
+\draw [copyconnection]  (cat3-east)  -- node {\copymidarrow} (ucr3a-west);
+\draw [copyconnection]  (cat2-east)  -- node {\copymidarrow} (ucr2a-west);
+\draw [copyconnection]  (cat1-east)  -- node {\copymidarrow} (ucr1a-west);
+
+\draw [copyconnection]  (ucr4-north)  -- node {\copymidarrow} (cat4-south);
+\draw [copyconnection]  (ucr3-north)  -- node {\copymidarrow} (cat3-south);
+\draw [copyconnection]  (ucr2-north)  -- node {\copymidarrow} (cat2-south);
+\draw [copyconnection]  (ucr1-north)  -- node {\copymidarrow} (cat1-south);
+
+\end{tikzpicture}
+\end{document}

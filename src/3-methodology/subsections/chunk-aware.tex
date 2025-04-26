@@ -1,0 +1,91 @@
+\subsection{Chunk-aware Flow Matching}
+\label{subsec:chunk-aware-flow-matching}
+
+The system employs the Mel spectrogram as the acoustic feature with a frame rate of 50 Hz and a sampling rate of 24000 Hz. Due to the frame-rate mismatch between speech tokens and Mel features, speech tokens are up-sampled with a ratio of two to match the frame rate of the Mel spectrogram. Prior to up-sampling, a look-ahead convolution layer is added to provide future information for the following causal modules. This look-ahead layer is implemented as a right-padded 1-D convolution with pad size $P$ and kernel size $P + 1$. Several chunk-aware causal Transformer blocks then align the representation space of speech tokens to match acoustic features.
+
+The goal is to decode speech tokens into the Mel spectrogram specified by the speaker embedding and reference speech.
+A conditional flow matching (CFM) model is employed to sample the Mel spectrogram,
+given speech tokens, reference speech, and speaker embedding as conditions.
+In the CFM model, the distribution of the target Mel spectrogram is described by a probability density path
+from a prior distribution $p_0(X)$ to the data distribution $q(X)$.
+This probability density path is defined by a time-dependent vector field.
+For sampling efficiency, the optimal-transport (OT) flow is employed to match the vector
+field $\omega_t$, which is given by an ordinary differential equation (ODE):
+
+\begin{align}
+\omega_t(\phi^{\text{OT}}_t(X_0, X_1)|X_1) &= X_1 - X_0 \\
+\phi^{\text{OT}}_t(X_0, X_1) &= (1 - t)X_0 + tX_1 \\
+X_0 &\sim p_0(X) = \mathcal{N}(0, I) \\
+X_1 &\sim q(X)
+\end{align}
+
+A causal convolutional Transformer UNet is employed to learn the above ODE with the up-sampled token $\mu$, masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as the conditions:
+
+\begin{equation}
+\nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta) = \text{UNet}_\theta\left(\phi^{\text{OT}}_t(X_0, X_1), t; v, \{\mu\}_{1:L}, \tilde{X}_1\right)
+\end{equation}
+
+During training, the masked Mel spectrogram is obtained by randomly masking out 70\% to 100\% of the final frames in $X_1$. For inference, it is provided by the Mel spectrogram extracted from the reference speech. By minimizing the L1 loss between the predicted and ground-truth ODE, the UNet parameters $\theta$ are optimized as follows:
+
+\begin{equation}
+\theta = \arg\min_\theta \mathbb{E}_{p_0(X),q(X),t} \left\| \omega_t(\phi^{\text{OT}}_t(X_0, X_1)) - \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \mu, \tilde{X}_1, v) \right\|_1
+\end{equation}
+
+During training, the timestep follows a uniform distribution $\mathcal{U}[0, 1]$.
+However, during inference, a cosine scheduler is employed to offer more steps for the initial generation stage:
+
+\begin{equation}
+t := 1 - \cos\left(\frac{1}{2}t\pi\right)
+\end{equation}
+
+The model is also trained on both conditional and non-conditional situations to enable
+classifier-free guidance (CFG) \cite{ho2022classifier, nichol2021improved, le2024voicebox} at inference time:
+
+\begin{equation}
+\tilde{\nu}_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \Psi) = (1 + \beta) \cdot \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta; \Psi) - \beta \cdot \nu_t(\phi^{\text{OT}}_t(X_0, X_1)|\theta)
+\end{equation}
+
+where $\Psi$ denotes the conditions $\{v, \mu, \tilde{X}_1\}$.
+Based on experimental results, the CFG strength $\beta$ and the number of flow estimation (NFE) are set to 0.7 and 10, respectively.
+
+Conventional flow matching models typically operate in offline mode, requiring all speech tokens to be generated before Mel spectrogram sampling, which is unsuitable for streaming synthesis. To address this limitation, the multi-step flow estimation is treated as a stacked deeper neural network that repeats the UNet ten times. By making this unfolded neural network causal, it becomes applicable to streaming synthesis. Four mask types are constructed to accommodate different application scenarios:
+
+\begin{itemize}
+\item \textbf{Non-causal Mask}: Used for offline mode, enabling the best performance by attending to all frames of conditions.
+Suitable for latency-insensitive situations.
+\item \textbf{Full-causal Mask}: Designed for scenarios requiring extremely low latency, where only past frames can be attended to.
+\item \textbf{Chunk-M Mask}: A trade-off between latency and performance, leveraging information from both past and $M$ future frames.
+More suitable for the first chunk of generation with low latency.
+\item \textbf{Chunk-2M Mask}: Achieves approximate performance of offline mode by sacrificing more latency,
+suitable for cascade generation chunks for better performance.
+\end{itemize}
+
+For each training case in a mini-batch, a mask is randomly sampled from these four options under a uniform distribution.
+This approach allows a single flow matching model to be compatible with different scenarios, reducing deployment complexity.
+An additional advantage of this chunk-aware training is that masks with more context serve as teachers for those with less context,
+benefiting from an implicit self-distillation scheme.
+
+\subsection{Latency Analysis for Streaming Mode}
+\label{subsec:latency-analysis-for-streaming-mode}
+
+First-package latency is a critical metric for streaming synthesis models, significantly affecting user experience, especially in LLM-based voice chat applications such as GPT-4o \cite{hurst2024gpt}. In the context of TTS, the to-synthesize text is known in advance, and latency comes from speech token generation, Mel spectrogram reconstruction, and waveform synthesis. The first-package latency $L_{TTS}$ can be expressed as:
+
+\begin{equation}
+    L_{TTS} = M \cdot d_{lm} + M \cdot d_{fm} + M \cdot d_{voc}
+\end{equation}
+
+where $d_{lm}$ denotes the computation time for the LM to generate one speech token,
+$d_{fm}$ represents the computation time of the Flow Matching model to generate the Mel spectrogram frames for one speech token,
+and $d_{voc}$ stands for the computation time of the vocoder to synthesize waveforms corresponding to one speech token.
+
+In the context of LLM-based voice chat, the length of first-package-required text should also be considered,
+and the first-package latency $L_{Chat}$ becomes:
+
+\begin{equation}
+    L_{Chat} \leq N \cdot d_{llm} + L_{TTS}
+\end{equation}
+
+where $d_{llm}$ represents the computation time of an LLM to generate one text token.
+Since multi-character tokens are masked out in the text tokenizer, the text tokens used by text LLMs
+always encode longer raw text than those of the presented model.
+Thus, the first-package latency $L_{Chat}$ must be lower than the summation of $N \cdot d_{llm}$ and $L_{TTS}$.

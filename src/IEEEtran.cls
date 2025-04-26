@@ -5603,7 +5603,7 @@ between column types.}%
 % V1.7 intercept calls to the section counter and reroute to \@IEEEthmcounterinsection
 % to allow \appendix(ices} to override as needed.
 %
-% special handler for sections, allows appendix(ices) to override
+% special handler for subsections, allows appendix(ices) to override
 \gdef\@IEEEthmcounterinsection#1{\arabic{#1}}
 % string macro
 \edef\@IEEEstringsection{section}

@@ -1,0 +1,28 @@
+\subsection{Categories of Zero-Shot TTS Models}
+\label{subsec:categories-of-zero-shot-tts-models}
+
+Contemporary zero-shot TTS approaches fall into three main categories:
+
+\subsubsection{Codec Language Models}
+
+These models utilize speech codec models to extract discrete speech representations \cite{zeghidour2022soundstream, defossez2023high, du2024funcodec} and employ autoregressive \cite{wang2023neural, kharitonov2023speak, song2024ella, du2024chenpeng, xin2024rall, chen2024vall, han2024vall} or masked \cite{wang2024maskgct} language models to predict speech tokens.
+These tokens are then synthesized to waveforms via codec vocoders \cite{okamoto2023wavenext, siuzdak2024vocos}.
+Recent work has also explored continuous speech representations \cite{meng2024autoregressive}.
+Language model-based TTS can generate varied and prosody-consistent speech through autoregressive sampling.
+
+\subsubsection{Feature Diffusion Models}
+
+Inspired by advances in image generation, denoising diffusion \cite{ho2020denoising, song2021score}
+and flow matching models \cite{lipman2023flow} have been introduced into non-autoregressive (NAR) speech synthesis.
+Early diffusion-based TTS models required duration prediction for each text unit to address length disparities between
+text and speech features \cite{le2024voicebox, ju2024naturalspeech3, guo2024voiceflow, mehta2024matcha}.
+To improve natural prosody, cross-attention and Diffusion Transformers have been incorporated into NAR TTS models \cite{gao2023e3, lee2024ditto}.
+Recent research has developed simpler approaches for text-speech alignment in NAR TTS models, including E²
+TTS \cite{eskimez2024e2}, F5-TTS \cite{chen2024f5}, and Seed-TTS \cite{anastassiou2024seed}.
+
+\subsubsection{Hybrid Systems}
+
+Hybrid approaches combine text-to-codec language models with codec-to-feature diffusion models \cite{anastassiou2024seed, guo2024fireredtts}.
+In these systems, the language model addresses alignment between text and speech as well as utterance duration prediction,
+while the codec-to-feature diffusion model synthesizes speech features based on generated codec and other conditions.
+This combination leverages the strengths of both generative models to achieve high diversity, prosody consistency, and speech quality.

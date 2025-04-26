@@ -1,0 +1,98 @@
+\subsection{Text-to-Speech Architecture}
+\label{subsec:text-to-speech-model}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{3-methodology/figures/pipeline}
+	\caption{Linguify Architecture Pipeline Flow. (a) demonstrates the supervised speech tokenizer,
+        where dashed modules are only used at the training stage.
+        (b) is a unified text-speech language model for streaming and non-streaming synthesis.
+        Dashed lines indicate the autoregressive decoding at the inference stage.
+        (c) illustrates the causal flow matching model conditioning on a speaker embedding $\mathbf{v}$,
+        semantic tokens $\mu$, masked speech features $\tilde{X}$ and intermediate state $X_t$
+        at timestep $t$ on the probabilistic density path.}
+    \label{fig:pipeline}
+\end{figure}
+
+Our TTS architecture is pipelined by separating semantic and acoustic information in speech signals and modeling them independently.
+The speech generation process is defined as a progressive semantic decoding procedure where conditional information is incorporated gradually.
+Figure \ref{fig:pipeline} provides an overview of the complete architecture.
+
+\subsubsection{Text Tokenizer}
+
+Linguify uses raw text as input, which is tokenized using a BPE-based text tokenizer.
+This approach eliminates the need for a frontend model that obtains phonemes via grapheme-to-phoneme (G2P) transformation,
+simplifying the data preprocessing workflow.
+The model learns pronunciation of words within various contexts in an end-to-end manner.
+Unlike tokenizers commonly used in textual LLMs, Linguify masks out one-to-many tokens to prevent pronunciations from becoming excessively long and to reduce corner cases caused by data sparsity. Specifically, if a BPE token encodes more than one Chinese character, it is masked out, and each character is encoded separately during tokenization. Other languages, such as English, Japanese, and Korean, are not subject to special handling.
+
+\subsubsection{Supervised Semantic Speech Tokenizer}
+
+As shown in Figure \ref{fig:pipeline}(a), the system incorporates finite scalar quantization (FSQ) into the encoder of a SenseVoice-Large ASR model.
+During training, input speech $X$ passes through Encoder$_1$ to obtain intermediate representations.
+Encoder$_1$ consists of six Transformer blocks with rotary positional embedding \cite{su2024roformer}.
+The intermediate representations are fed into the FSQ module for quantization, and the quantized representations
+are passed through the remaining modules of SenseVoice-Large, including Encoder$_2$ and ASR Decoder,
+to predict the posterior probabilities of corresponding text tokens.
+
+In the FSQ module, the intermediate representations $H$ are first projected into a $D$-dimensional low-rank space, and the values of each dimension are quantized into $[-K, K]$ with the bounded round operation ROUND. The quantized low-rank representations $\bar{H}$ are then projected back into the original dimension $\hat{H}$ for the following modules:
+
+\begin{align}
+    \bar{H} &= \text{ROUND}(\text{Proj}_{\text{down}}(H)) \\
+    \hat{H} &= \text{Proj}_{\text{up}}(\bar{H})
+\end{align}
+
+During training, straight-through estimation is used to approximate the gradients of the FSQ module and Encoder$_1$.
+The speech token $\mu_i$ is obtained by calculating the index of quantized low-rank representation $\bar{h}_i$ in the $(2K + 1)$-ary system:
+
+\begin{equation}
+    \mu_i = \sum_{j=0}^{D-1} \bar{h}_{i,j} \cdot (2K + 1)^j
+\end{equation}
+
+The Encoder$_1$, low-rank projector of the FSQ module, bounded round operation, and index calculation together form the speech tokenizer for Linguify.
+This tokenizer operates at a token rate of 25 Hz, producing 25 speech tokens per second.
+
+\subsubsection{Unified Text-Speech Language Model}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{3-methodology/figures/unified-ts-lm}
+	\caption{Linguify Unified Text-Speech Languge Model for Streaming and Non-Streaming Synthesis}
+    \label{fig:unified-ts-lm}
+\end{figure}
+
+In Linguify, the pre-trained textual LLM, LLaMA 3.2B model \cite{touvron2023llama}, serves as the text-speech language model to generate speech tokens autoregressively with the input text as a prompt.
+Similar to other language models, the text-speech LM is trained in a next-token-prediction scheme as shown in Figure \ref{fig:pipeline}(b).
+
+Unlike previous approaches such as VALL-E \cite{wang2023neural} and GPT-SoVITs \cite{jiang2024expressive} that rely on complex conditioning mechanisms,
+Linguify deliberately removes speaker embedding from the text-to-speech language model.
+Many existing models incorporate speaker information directly into their language modeling component,
+which can lead to information leakage between content and style.
+Research by Ju et al. \cite{ju2024naturalspeech3} and Guo et al. \cite{guo2024fireredtts} demonstrated
+that utterance-level vectors often contain not only speaker identity but also language and
+paralanguage information, potentially harming prosody naturalness and cross-lingual capability.
+Similarly, while models like FireRedTTS \cite{guo2024fireredtts} and MaskGCT \cite{wang2024maskgct} employ dedicated text encoders,
+Linguify abandons this approach entirely.
+Instead, it leverages the LLaMA 3.2B model's \cite{touvron2023llama} inherent capabilities,
+which proves powerful enough to align text and speech tokens without additional encoding layers, resulting in a more streamlined architecture.
+
+The simplified architecture enables building a unified model for both streaming and non-streaming synthesis.
+The difference between these modes lies in the sequence construction for the language model:
+
+\begin{itemize}
+
+\item For the Non-Streaming mode, the \enquote{start of sequence} token $S$, all text tokens, \enquote{turn of speech} token $T$, all speech tokens,
+and the \enquote{end of sequence} token $E$ are concatenated sequentially, as shown in the bottom of Figure \ref{fig:unified-ts-lm}.
+Ignore tokens indicate that their losses are excluded when minimizing the cross-entropy objective function.
+
+\item For the Streaming mode, text and speech tokens are mixed in a pre-defined ratio of $N:M$,
+meaning every $N$ text tokens are followed by $M$ speech tokens, as seen in the top of Figure \ref{fig:unified-ts-lm}.
+If the next token is a text token, the model predicts a filling token,
+indicating that the next $N$ text tokens should be concatenated at inference time.
+Once text tokens are exhausted, the \enquote{turn of speech} token $T$ and the remaining speech tokens are concatenated sequentially.
+
+\end{itemize}
+
+By training the text-speech LM on both sequence types simultaneously,
+the system can perform streaming and non-streaming speech generation within a single unified model.
+In experiments, $N$ and $M$ are set to 5 and 15, respectively.

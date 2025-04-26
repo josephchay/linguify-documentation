@@ -58,31 +58,45 @@ For multi-modal large language models, speech synthesis latency directly impacts
 \subsection{Limitations of State-of-the-Arts}
 \label{subsec:limitations-of-state-of-the-arts}
 
-Despite their quality, existing TTS models predominantly operate in non-streaming (offline) mode, requiring complete text input before synthesis begins \cite{zhang2023speechgpt}. This causes high latency in interactive applications. While streaming has been explored for language model-based TTS \cite{dang2024livespeech}, diffusion-based and hybrid systems lack effective streaming solutions.
+Despite their quality, existing TTS models predominantly operate in non-streaming (offline) mode,
+requiring complete text input before synthesis begins \cite{zhang2023speechgpt}.
+This causes high latency in interactive applications.
+While streaming has been explored for language model-based TTS \cite{dang2024livespeech},
+diffusion-based and hybrid systems lack effective streaming solutions.
 
 \subsection{Research Objectives}
 \label{subsec:research-objectives}
 
-This work addresses a critical question: How can streaming speech synthesis achieve quality parity with offline systems while maintaining minimal latency? The goal is to develop a unified framework that eliminates the traditional quality-latency tradeoff in real-time speech synthesis.
+This work addresses a critical question:
+
+\begin{enumerate}
+    \item \textbf{\textit{How can streaming speech synthesis achieve quality parity with offline systems while maintaining minimal latency?}}
+\end{enumerate}
+
+\noindent The goal is to develop a unified framework that eliminates the traditional quality-latency tradeoff in real-time speech synthesis.
 
 \subsection{Contributions}
 \label{subsec:contributions}
 
 Linguify makes four significant contributions:
-\begin{itemize}
-\item A unified framework for streaming and non-streaming synthesis, enabling lossless streaming quality
-\item Simplified LM architecture leveraging pre-trained LLMs for enhanced context understanding
-\item Finite scalar quantization replacing vector quantization, achieving full codebook utilization
-\item Integrated instruction-following capabilities supporting emotion, accent, role styles, and fine-grained control
-\end{itemize}
+\begin{enumerate}
+    \item A unified framework for streaming and non-streaming synthesis, enabling lossless streaming quality
+    \item Simplified LM architecture leveraging pre-trained LLMs for enhanced context understanding
+    \item Finite scalar quantization replacing vector quantization, achieving full codebook utilization
+    \item Integrated instruction-following capabilities supporting emotion, accent, role styles, and fine-grained control
+\end{enumerate}
 
-\section{Related Work}
-\label{sec:related-work}
+\section{Related Works}
+\label{sec:related-works}
 
 \subsection{Neural Text-to-Speech Systems}
 \label{subsec:neural-text-to-speech-systems}
 
-Recent neural text-to-speech (TTS) systems have significantly outperformed traditional concatenative and statistical parametric methods \cite{wang2017tacotron, shen2018natural, ping2017deep, ping2019clarinet, ren2019fastspeech, li2019neural, ren2021fastspeech2}. These models have achieved high fidelity and naturalness for pre-defined specific speakers. Advancements in zero-shot TTS have enabled systems to synthesize speech for any speaker by imitating the timbre, prosody, and style of reference speech \cite{wang2023neural}.
+Recent neural text-to-speech (TTS) systems have significantly outperformed traditional
+concatenative and statistical parametric methods \cite{wang2017tacotron, shen2018natural, ping2017deep, ping2019clarinet, ren2019fastspeech, li2019neural, ren2021fastspeech2}.
+These models have achieved high fidelity and naturalness for pre-defined specific speakers.
+Advancements in zero-shot TTS have enabled systems to synthesize speech for any speaker by imitating the timbre, prosody,
+and style of reference speech \cite{wang2023neural}.
 
 \subsection{Categories of Zero-Shot TTS Models}
 \label{subsec:categories-of-zero-shot-tts-models}
@@ -98,7 +112,13 @@ Language model-based TTS can generate varied and prosody-consistent speech throu
 
 \subsubsection{Feature Diffusion Models}
 
-Inspired by advances in image generation, denoising diffusion \cite{ho2020denoising, song2021score} and flow matching models \cite{lipman2023flow} have been introduced into non-autoregressive (NAR) speech synthesis. Early diffusion-based TTS models required duration prediction for each text unit to address length disparities between text and speech features \cite{le2024voicebox, ju2024naturalspeech3, guo2024voiceflow, mehta2024matcha}. To improve natural prosody, cross-attention and Diffusion Transformers have been incorporated into NAR TTS models \cite{gao2023e3, lee2024ditto}. Recent research has developed simpler approaches for text-speech alignment in NAR TTS models, including E² TTS \cite{eskimez2024e2}, F5-TTS \cite{chen2024f5}, and Seed-TTS \cite{anastassiou2024seed}.
+Inspired by advances in image generation, denoising diffusion \cite{ho2020denoising, song2021score}
+and flow matching models \cite{lipman2023flow} have been introduced into non-autoregressive (NAR) speech synthesis.
+Early diffusion-based TTS models required duration prediction for each text unit to address length disparities between
+text and speech features \cite{le2024voicebox, ju2024naturalspeech3, guo2024voiceflow, mehta2024matcha}.
+To improve natural prosody, cross-attention and Diffusion Transformers have been incorporated into NAR TTS models \cite{gao2023e3, lee2024ditto}.
+Recent research has developed simpler approaches for text-speech alignment in NAR TTS models, including E²
+TTS \cite{eskimez2024e2}, F5-TTS \cite{chen2024f5}, and Seed-TTS \cite{anastassiou2024seed}.
 
 \subsubsection{Hybrid Systems}
 
@@ -143,7 +163,7 @@ Our TTS architecture is pipelined by separating semantic and acoustic informatio
 The speech generation process is defined as a progressive semantic decoding procedure where conditional information is incorporated gradually.
 Figure \ref{fig:pipeline} provides an overview of the complete architecture.
 
-\paragraph{Text Tokenizer}
+\subsubsection{Text Tokenizer}
 
 Linguify uses raw text as input, which is tokenized using a BPE-based text tokenizer.
 This approach eliminates the need for a frontend model that obtains phonemes via grapheme-to-phoneme (G2P) transformation,
@@ -151,7 +171,7 @@ simplifying the data preprocessing workflow.
 The model learns pronunciation of words within various contexts in an end-to-end manner.
 Unlike tokenizers commonly used in textual LLMs, Linguify masks out one-to-many tokens to prevent pronunciations from becoming excessively long and to reduce corner cases caused by data sparsity. Specifically, if a BPE token encodes more than one Chinese character, it is masked out, and each character is encoded separately during tokenization. Other languages, such as English, Japanese, and Korean, are not subject to special handling.
 
-\paragraph{Supervised Semantic Speech Tokenizer}
+\subsubsection{Supervised Semantic Speech Tokenizer}
 
 As shown in Figure \ref{fig:pipeline}(a), the system incorporates finite scalar quantization (FSQ) into the encoder of a SenseVoice-Large ASR model.
 During training, input speech $X$ passes through Encoder$_1$ to obtain intermediate representations.
@@ -177,7 +197,7 @@ The speech token $\mu_i$ is obtained by calculating the index of quantized low-r
 The Encoder$_1$, low-rank projector of the FSQ module, bounded round operation, and index calculation together form the speech tokenizer for Linguify.
 This tokenizer operates at a token rate of 25 Hz, producing 25 speech tokens per second.
 
-\paragraph{Unified Text-Speech Language Model}
+\subsubsection{Unified Text-Speech Language Model}
 
 \begin{figure}[htbp]
     \centering
@@ -189,18 +209,24 @@ This tokenizer operates at a token rate of 25 Hz, producing 25 speech tokens per
 In Linguify, the pre-trained textual LLM, LLaMA 3.2B model \cite{touvron2023llama}, serves as the text-speech language model to generate speech tokens autoregressively with the input text as a prompt.
 Similar to other language models, the text-speech LM is trained in a next-token-prediction scheme as shown in Figure \ref{fig:pipeline}(b).
 
-Unlike the previous version, the speaker embedding is removed to avoid information leaking.
-This is important because such utterance-level vectors contain not only speaker identity but also language and paralanguage information,
-which can harm prosody naturalness and cross-lingual capability.
-Additionally, the text encoder from the previous version is abandoned, as the LLaMA 3.2B model is powerful
-enough to align text and speech tokens.
+Unlike previous approaches such as VALL-E \cite{wang2023neural} and GPT-SoVITs \cite{jiang2024expressive} that rely on complex conditioning mechanisms,
+Linguify deliberately removes speaker embedding from the text-to-speech language model.
+Many existing models incorporate speaker information directly into their language modeling component,
+which can lead to information leakage between content and style.
+Research by Ju et al. \cite{ju2024naturalspeech3} and Guo et al. \cite{guo2024fireredtts} demonstrated
+that utterance-level vectors often contain not only speaker identity but also language and
+paralanguage information, potentially harming prosody naturalness and cross-lingual capability.
+Similarly, while models like FireRedTTS \cite{guo2024fireredtts} and MaskGCT \cite{wang2024maskgct} employ dedicated text encoders,
+Linguify abandons this approach entirely.
+Instead, it leverages the LLaMA 3.2B model's \cite{touvron2023llama} inherent capabilities,
+which proves powerful enough to align text and speech tokens without additional encoding layers, resulting in a more streamlined architecture.
 
 The simplified architecture enables building a unified model for both streaming and non-streaming synthesis.
 The difference between these modes lies in the sequence construction for the language model:
 
 \begin{itemize}
 
-\item For the Non-Streaming mode, the "start of sequence" token $S$, all text tokens, "turn of speech" token $T$, all speech tokens,
+\item For the Non-Streaming mode, the \("\)start of sequence\("\) token $S$, all text tokens, "turn of speech" token $T$, all speech tokens,
 and the "end of sequence" token $E$ are concatenated sequentially, as shown in the bottom of Figure \ref{fig:unified-ts-lm}.
 Ignore tokens indicate that their losses are excluded when minimizing the cross-entropy objective function.
 

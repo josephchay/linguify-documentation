@@ -1,0 +1,27 @@
+\subsection{Ablation Studies on Modular Adaptability}
+\label{subsec:modular-ablations}
+
+A comprehensive modular ablation study was conducted to assess the impact of each architectural modification.
+Table 7 illustrates the step-by-step development from the predecessor model, examining three key improvements: LLM initialization,
+speaker embedding removal, and FSQ utilization.
+
+By replacing the randomly initialized language model with a pre-trained LLM, relative improvements in content consistency
+of 18.46\% and 15.40\% were achieved on the test-zh and test-hard sets, respectively.
+Subsequently, removing the speaker embedding from the text-to-speech language model resulted in significant reduction in content errors while maintaining speaker similarity.
+This finding indicates that content information is primarily modeled by the LM, while speaker information is mainly recovered by the flow matching model.
+The final step of replacing VQ with FSQ yielded the completed model, showing substantially higher content consistency with unchanged speaker similarity.
+The complete model achieved 1.45\% CER on test-zh, 2.57\% WER on test-en, and 6.83\% WER on test-hard, compared to the predecessor's 3.63\%, 4.29\%, and 11.75\%, respectively.
+
+An additional experiment incorporating pitch loss as a constraint during FSQ-based speech tokenizer training showed further performance
+improvements in downstream TTS tasks, with CER/WER reductions across all test sets (1.19\% for test-zh, 2.40\% for test-en, and 6.29\% for test-hard).
+
+A second modular analysis evaluated the impact of streaming modules on synthesis performance.
+As shown in Table 8, the streaming LM had minimal impact on typical cases from test-zh and test-en sets,
+demonstrating the effectiveness of the unified training framework.
+The primary impact of streaming LM was observed in challenging cases from the test-hard set, likely due to contextual information loss in streaming mode.
+Interestingly, the streaming flow matching model resulted in slightly higher speaker similarity compared to the
+offline mode (0.811 vs. 0.806 for test-zh, 0.743 vs. 0.736 for test-en).
+This may be attributed to the higher prompt-to-generation ratio of initial chunks in streaming mode,
+whereas in offline mode, this ratio can be very low with many padding tokens.
+The negative effect of streaming flow matching on content consistency was much less pronounced compared to streaming LMs,
+validating the effectiveness of semantic-acoustic decoupled modeling.

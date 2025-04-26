@@ -245,4 +245,48 @@ A.~Q. Nichol and P.~Dhariwal, ``Improved denoising diffusion probabilistic
   models,'' \emph{International Conference on Machine Learning}, pp.
   8162--8171, 2021.
 
+\bibitem{2noise2024}
+2noise, ``Chattts,'' \emph{https://github.com/2noise/ChatTTS}, 2024.
+
+\bibitem{RVC-Boss2024}
+RVC-Boss, ``Gpt-sovits,'' \emph{https://github.com/RVC-Boss/GPT-SoVITS}, 2024.
+
+\bibitem{qin2023openvoice}
+Z.~Qin, W.~Zhao, X.~Yu, and X.~Sun, ``Openvoice: Versatile instant voice
+  cloning,'' \emph{CoRR}, vol. abs/2312.01479, 2023.
+
+\bibitem{lyth2024natural}
+D.~Lyth and S.~King, ``Natural language guidance of high-fidelity
+  text-to-speech with synthetic annotations,'' \emph{CoRR}, vol.
+  abs/2402.01912, 2024.
+
+\bibitem{netease2024}
+N.~Youdao, ``Emotivoice,'' \emph{https://github.com/netease-youdao/EmotiVoice},
+  2024.
+
+\bibitem{mentzer2024finite}
+F.~Mentzer, D.~Minnen, E.~Agustsson, and M.~Tschannen, ``Finite scalar
+  quantization: Vq-vae made simple,'' \emph{ICLR}, 2024.
+
+\bibitem{radford2023robust}
+A.~Radford, J.~W. Kim, T.~Xu, G.~Brockman, C.~McLeavey, and I.~Sutskever,
+  ``Robust speech recognition via large-scale weak supervision,''
+  \emph{International Conference on Machine Learning}, vol. 202, pp.
+  28\,492--28\,518, 2023.
+
+\bibitem{nagrani2017voxceleb}
+A.~Nagrani, J.~S. Chung, and A.~Zisserman, ``Voxceleb: a large-scale speaker
+  identification dataset,'' \emph{Interspeech}, pp. 2616--2620, 2017.
+
+\bibitem{yang2024large}
+S.-w. Yang, H.-J. Chang, Z.~Huang, A.~T. Liu, C.-I. Lai, H.~Wu, J.~Shi,
+  X.~Chang, H.-S. Tsai, W.-C. Huang \emph{et~al.}, ``A large-scale evaluation
+  of speech foundation models,'' \emph{IEEE/ACM Transactions on Audio, Speech,
+  and Language Processing}, 2024.
+
+\bibitem{chen2023enhanced}
+Y.~Chen, S.~Zheng, H.~Wang, L.~Cheng, Q.~Chen, and J.~Qi, ``An enhanced res2net
+  with local and global feature fusion for speaker verification,''
+  \emph{Interspeech}, 2023.
+
 \end{thebibliography}

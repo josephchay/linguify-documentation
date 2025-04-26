@@ -219,15 +219,6 @@ A.~Dekel, S.~Shechtman, R.~Fernandez, D.~Haws, Z.~Kons, and R.~Hoory, ``Speak
   while you think: Streaming speech synthesis during text generation,''
   \emph{ICASSP}, pp. 11\,931--11\,935, 2024.
 
-\bibitem{ho2022classifier}
-J.~Ho and T.~Salimans, ``Classifier-free diffusion guidance,'' \emph{arXiv
-  preprint arXiv:2207.12598}, 2022.
-
-\bibitem{nichol2021improved}
-A.~Q. Nichol and P.~Dhariwal, ``Improved denoising diffusion probabilistic
-  models,'' \emph{International Conference on Machine Learning}, pp.
-  8162--8171, 2021.
-
 \bibitem{su2024roformer}
 J.~Su, M.~H.~M. Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu, ``Roformer: Enhanced
   transformer with rotary position embedding,'' \emph{Neurocomputing}, vol.
@@ -244,5 +235,14 @@ Y.~Jiang, T.~Wang, H.~Wang, C.~Gong, Q.~Liu, Z.~Huang, L.~Wang, and J.~Dang,
   ``Expressive text-to-speech with contextual background for icagc 2024,'' in
   \emph{2024 IEEE 14th International Symposium on Chinese Spoken Language
   Processing (ISCSLP)}, 2024, pp. 611--615.
+
+\bibitem{ho2022classifier}
+J.~Ho and T.~Salimans, ``Classifier-free diffusion guidance,'' \emph{arXiv
+  preprint arXiv:2207.12598}, 2022.
+
+\bibitem{nichol2021improved}
+A.~Q. Nichol and P.~Dhariwal, ``Improved denoising diffusion probabilistic
+  models,'' \emph{International Conference on Machine Learning}, pp.
+  8162--8171, 2021.
 
 \end{thebibliography}

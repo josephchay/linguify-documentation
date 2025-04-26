@@ -7,9 +7,9 @@
 \def\ConvReluColor{rgb:yellow,5;red,5;white,5}
 \def\PoolColor{rgb:red,1;black,0.3}
 \def\UnpoolColor{rgb:blue,4;green,1;black,0.1}
-\def\ConcatColor{rgb:blue,7;red,2;white,4}
+\def\ConcatColor{rgb:purple,5;blue,3;black,3}
 \def\FcReluColor{rgb:blue,5;red,5;white,4}
-\def\SoftmaxColor{rgb:magenta,5;blue,2;black,8}
+\def\SoftmaxColor{rgb:magenta,6;blue,6;black,4}
 
 \newcommand{\copymidarrow}{\tikz \draw[-Stealth,line width =0.8mm,draw={rgb:blue,4;red,1;green,1;black,3}] (-0.3,0) -- ++(0.3,0);}
 
@@ -64,7 +64,7 @@
 \pic[shift={(0,0,0)}] at (up4-east) {RightBandedBox={name=ucr4,%
         xlabel={{"128","dummy"}},caption=L/8,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=4,width=5,depth=20}};
-\pic[shift={(0,3,0)}] at (ucr4-anchor) {Ball={name=cat4,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(0,3,0)}] at (ucr4-anchor) {Ball={name=cat4,fill=\ConcatColor,radius=1.6,logo=$+$}};
 \pic[shift={(1.4,0,0)}] at (cat4-east) {RightBandedBox={name=ucr4a,%
         xlabel={{"128","128"}},caption=L/8,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=4,width={5,5},depth=20}};
@@ -75,7 +75,7 @@
 \pic[shift={(0,0,0)}] at (up3-east) {RightBandedBox={name=ucr3,%
         xlabel={{"64","dummy"}},caption=L/4,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=6,width=4,depth=20}};
-\pic[shift={(0,4,0)}] at (ucr3-anchor) {Ball={name=cat3,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(0,4,0)}] at (ucr3-anchor) {Ball={name=cat3,fill=\ConcatColor,radius=1.6,logo=$+$}};
 \pic[shift={(1.5,0,0)}] at (cat3-east) {RightBandedBox={name=ucr3a,%
         xlabel={{"64","64"}},caption=L/4,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=6,width={4,4},depth=20}};
@@ -86,7 +86,7 @@
 \pic[shift={(0,0,0)}] at (up2-east) {RightBandedBox={name=ucr2,%
         xlabel={{"32","dummy"}},caption=L/2,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=8,width=3,depth=20}};
-\pic[shift={(0,4,0)}] at (ucr2-anchor) {Ball={name=cat2,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(0,4,0)}] at (ucr2-anchor) {Ball={name=cat2,fill=\ConcatColor,radius=1.6,logo=$+$}};
 \pic[shift={(1.8,0,0)}] at (cat2-east) {RightBandedBox={name=ucr2a,%
         xlabel={{"32","32"}},caption=L/2,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=8,width={3,3},depth=20}};
@@ -97,7 +97,7 @@
 \pic[shift={(0,0,0)}] at (up1-east) {RightBandedBox={name=ucr1,%
         xlabel={{"16","dummy"}},caption=L,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=10,width=2,depth=20}};
-\pic[shift={(0,4,0)}] at (ucr1-anchor) {Ball={name=cat1,fill=\ConcatColor,radius=2.5,logo=$||$}};
+\pic[shift={(0,4,0)}] at (ucr1-anchor) {Ball={name=cat1,fill=\ConcatColor,radius=1.6,logo=$+$}};
 \pic[shift={(2,0,0)}] at (cat1-east) {RightBandedBox={name=ucr1a,%
         xlabel={{"16","16"}},caption=L,fill=\ConvColor,bandfill=\ConvReluColor,%
         height=10,width={2,2},depth=20}};

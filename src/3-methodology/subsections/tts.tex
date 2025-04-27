@@ -17,9 +17,9 @@
 
 Our TTS architecture is pipelined by separating semantic and acoustic information in speech signals and modeling them independently.
 The speech generation process is defined as a progressive semantic decoding procedure where conditional information is incorporated gradually.
-Figure \ref{fig:pipeline} provides an overview of the complete architecture.
+Figure \ref{fig:pipeline} provides an overview of the complete architecture wherewith we trained from scratch.
 
-\subsubsection{Text Tokenizer}
+\subsubsection{Text Autoencoder Tokenizer}
 
 Linguify uses raw text as input, which is tokenized using a BPE-based text tokenizer.
 This approach eliminates the need for a frontend model that obtains phonemes via grapheme-to-phoneme (G2P) transformation,

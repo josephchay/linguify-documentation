@@ -25,13 +25,13 @@ This robust performance is particularly notable considering the distribution of 
 difficulty illustrated in Figure \ref{fig:training-accuracy-tts-difficulty-dist},
 which shows our evaluation incorporated a balanced mix of complexity levels (1-5) throughout the test set.
 Despite facing numerous challenging queries (difficulty levels 4-5),
-the system maintained stable performance without degradation \cite{lee2019latent}.
+the system maintained stable performance without degradation with importance signified in \cite{lee2019latent}.
 The high faithfulness score in a domain where factual accuracy is critical for customer trust and
 compliance \cite{ghazvininejad2018knowledge} demonstrates our architecture's effectiveness for knowledge-intensive call center
 chatbot service applications.
 
 \begin{algorithm}
-    \caption{Self-Reflective RAG Optimization Algorithm}
+    \caption{SR-RAG Optimization Algorithm}
     \begin{algorithmic}
         \Require User question $q$
         \Ensure Generated answer $a$
@@ -80,7 +80,7 @@ chatbot service applications.
 \end{figure}
 
 Training was conducted using Algorithm \ref{alg:tts-training} with representations of
-Speaker Identification (SID)\footnote{SID evaluates speaker recognition capabilities, essential for zero-shot synthesis.}
+Speaker Identification (SID)\footnote{SID evaluates speaker recognition capabilities, essential for zero-shot synthesis for Linguify as a whole.}
 task both before and after quantization, which is essential for zero-shot synthesis in Linguify where
 voice characteristics should be independently controlled from linguistic content itself.
 following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.

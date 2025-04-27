@@ -1,11 +1,11 @@
-\subsection{Speech Tokenizer Effectiveness}
+\subsection{Effectiveness of CHASM-TTS Speech Tokenizer}
 \label{subsec:speech-tokenizer-effectiveness}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{6-evaluations/figures/fsq}
 	\caption{The t-SNE visualization illustrates the speech representations before (a) and after (b)
-        quantization for three different speakers from the VoxCeleb1 dataset. (c) presents the codebook utilization,
+        quantization for three different speakers from the dataset. (c) presents the codebook utilization,
         displaying the token percentage across speakers, with each bin containing 500 tokens.
     }
     \label{fig:fsq}
@@ -13,7 +13,7 @@
 
 Analysis using t-Distributed Stochastic Neighbor Embedding (t-SNE)\footnote{Visualizes high-dimensional speech embeddings in 2D space, to identify characteristics for voice synthesis}
 visualization revealed important characteristics of the FSQ tokenizer.
-Examining 100 speech samples from each of three speakers in the VoxCeleb1 dataset \cite{nagrani2017voxceleb}
+Examining 100 speech samples from each of three speakers in the dataset \cite{nagrani2017voxceleb}
 showed that before quantization, the Encoder$_1$ outputs exhibit distinguishable distributions between different speakers (Figure \ref{fig:fsq}(a)).
 In contrast, after quantization, these distributions become nearly indistinguishable (Figure \ref{fig:fsq}(b)),
 demonstrating effective removal of speaker-specific information.

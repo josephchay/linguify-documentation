@@ -11,7 +11,7 @@ The streaming variant maintained comparable performance with only minimal degrad
 
 \begin{table}[t]
 	\centering
-    \resizebox{\linewidth}{!}{%
+    \resizebox{\linewidth}{!}{
 		\begin{tabular}{lcccc}
 			\toprule
 			\multirow{2}{*}{\textbf{Model}} & \multicolumn{2}{c}{\textbf{\emph{test-en}}} & \multicolumn{2}{c}{\textbf{\emph{test-hard}}} \\
@@ -27,27 +27,17 @@ The streaming variant maintained comparable performance with only minimal degrad
 			\textbf{E2 TTS (32 NFE)}~\cite{eskimez2024e2} & 2.19 & 0.710  & - & - \\
 			\textbf{F5-TTS (32 NFE)}~\cite{chen2024f5} & 1.83 & 0.647~(0.742)  & 8.67 & 0.713~(0.762) \\
 			\midrule
-			\textbf{Linguify} & 2.57 & 0.652~(0.736)  & 6.83 & 0.724~(0.776) \\
+			\textbf{CHASM-TTS (Linguify)} & 2.57 & 0.652~(0.736)  & 6.83 & 0.724~(0.776) \\
 			\bottomrule
 		\end{tabular}
 	}
     \vspace{1.4em}
-	\caption{Ablation Studies on Linguify and SOTA models.}
+	\caption{Ablation Studies on CHASM-TTS and SOTA models.}
 	\label{tab:performance-comparison-linguify-sota}
 \end{table}
 
 Further evaluation was conducted on the commonly-used SEED test sets: test-en (English), and test-hard (challenging cases).
 As shown in Table \ref{tab:performance-comparison-linguify-sota}, on the test-en set, it ranked fourth in WER (2.57\%) and third in SS (0.736),
-which may result from the imbalance in training data volume between Chinese and English.
-On the challenging test-hard set, the model achieved state-of-the-art performance with a WER of 6.83\% and SS of 0.776,
+which may result from the constraints of our dataset.
+On the challenging test-hard set, the model achieved SOTA performance with a WER of 6.83\% and SS of 0.776,
 demonstrating robustness in difficult synthesis scenarios.
-
-When compared with human-generated speech, the model showed comparable content consistency and superior speaker similarity.
-Considering that recognition errors can also stem from ASR model limitations, the results indicate human-parity synthesis capability.
-The streaming mode exhibited nearly lossless performance on typical test cases, with only slight degradation in challenging cases,
-highlighting the effectiveness of the unified streaming/non-streaming framework.
-
-Inconsistencies in speaker similarity results across different Speaker Verification (SV) models were observed,
-suggesting that speaker similarity evaluation for TTS models may require standardization.
-Given that different TTS models may use different SV models to extract speaker information,
-evaluating with a consistent SV model allows for more accurate comparison of speaker information utilization.

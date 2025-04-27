@@ -279,9 +279,12 @@ Z.~Qin, W.~Zhao, X.~Yu, and X.~Sun, ``Openvoice: Versatile instant voice
 RVC-Boss, ``Gpt-sovits,'' \emph{https://github.com/RVC-Boss/GPT-SoVITS}, 2024.
 
 \bibitem{lyth2024natural}
+\BIBentryALTinterwordspacing
 D.~Lyth and S.~King, ``Natural language guidance of high-fidelity
-  text-to-speech with synthetic annotations,'' \emph{CoRR}, vol.
-  abs/2402.01912, 2024.
+  text-to-speech with synthetic annotations,'' \emph{ArXiv}, vol.
+  abs/2402.01912, 2024. [Online]. Available:
+  \url{https://api.semanticscholar.org/CorpusID:267412845}
+\BIBentrySTDinterwordspacing
 
 \bibitem{netease2024}
 N.~Youdao, ``Emotivoice,'' \emph{https://github.com/netease-youdao/EmotiVoice},
@@ -300,5 +303,11 @@ A.~Radford, J.~W. Kim, T.~Xu, G.~Brockman, C.~McLeavey, and I.~Sutskever,
 \bibitem{nagrani2017voxceleb}
 A.~Nagrani, J.~S. Chung, and A.~Zisserman, ``Voxceleb: a large-scale speaker
   identification dataset,'' \emph{Interspeech}, pp. 2616--2620, 2017.
+
+\bibitem{yang2024large}
+S.-w. Yang, H.-J. Chang, Z.~Huang, A.~T. Liu, C.-I. Lai, H.~Wu, J.~Shi,
+  X.~Chang, H.-S. Tsai, W.-C. Huang \emph{et~al.}, ``A large-scale evaluation
+  of speech foundation models,'' \emph{IEEE/ACM Transactions on Audio, Speech,
+  and Language Processing}, 2024.
 
 \end{thebibliography}

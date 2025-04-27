@@ -22,6 +22,16 @@
 % Colors
 \newcommand{\purplecirclesymbol}{\textcolor[rgb]{0.69,0.61,0.85}{\ding{108}}}
 
+% Add page numbers at the bottom
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Clear all header/footer fields
+\fancyfoot[C]{\thepage} % Page number centered in footer
+\fancypagestyle{plain}{%
+  \fancyhf{} % Clear all header/footer fields for plain pages too
+  \fancyfoot[C]{\thepage} % Page number centered in footer
+}
+
 \begin{document}
 
 \title{Linguify: Revolution of Conversational AI in Call Centers\\

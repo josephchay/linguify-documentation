@@ -1,30 +1,6 @@
 \subsection{Speech Tokenizer Effectiveness}
 \label{subsec:speech-tokenizer-effectiveness}
 
-\begin{table}[t]
-    \centering
-    \resizebox{\linewidth}{!}{
-        \begin{tabular}{lccc}
-        \toprule
-        \multirow{2}{*}{\textbf{Method}} & \multicolumn{1}{c}{\textbf{Codebook}} & \multicolumn{2}{c}{\textbf{ASR Error Rate (\%)}} \\
-        \cmidrule(r){2-2} \cmidrule(r){3-4}
-        & \textbf{Size / Util.} & \textbf{C.V. EN} & \textbf{Fluers EN} \\
-        \midrule
-        \textbf{VQ}  & 4,096 / 963 (23\%)     & 18.26 & 7.65 \\
-        \textbf{FSQ} & 6,561 / 6,561 (100\%) & 10.67 & 6.58 \\
-        \bottomrule
-        \end{tabular}
-    }
-    \vspace{1.4em}
-    \caption{Evaluation of VQ and FSQ within the encoder. (C.V. refers to the CommonVoice English benchmark.)}
-    \label{tab:fsqres}
-\end{table}
-
-An in-depth evaluation of the speech tokenizer was conducted to assess its effectiveness in codebook utilization,
-information preservation, and speaker independence—all critical properties for a high-quality speech synthesis system.
-Table \ref{tab:fsqres} presents a comparison between the Vector Quantization (VQ) \cite{zeghidour2022soundstream} and Finite Scalar
-Quantization (FSQ) \cite{mentzer2024finite} approaches when integrated into the encoder.
-
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{6-evaluations/figures/fsq}
@@ -35,15 +11,8 @@ Quantization (FSQ) \cite{mentzer2024finite} approaches when integrated into the 
     \label{fig:fsq}
 \end{figure}
 
-The results demonstrate that the FSQ-based tokenizer achieves complete codebook utilization (100\% of 6,561 possible codes),
-whereas the VQ-based approach utilizes only 23\% of its 4,096-size codebook (963 codes).
-This superior utilization directly translates to information retention, as evidenced by significantly lower ASR error rates across all benchmarks.
-The FSQ-based tokenizer reduced the error rate from 18.26\% to 10.67\% on CommonVoice EN \cite{radford2023robust},
-from 11.56\% to 7.29\% on CommonVoice CN, from 7.65\% to 6.58\% on Fluers EN, and from 5.03\% to 4.43\% on Fluers CN.
-These improvements indicate that FSQ maintains more semantic information within the encoded representations,
-similar to findings in other neural codec models \cite{defossez2023high, du2024funcodec}.
-
-Further analysis using t-SNE visualization revealed important characteristics of the FSQ tokenizer.
+Analysis using t-Distributed Stochastic Neighbor Embedding (t-SNE)\footnote{Visualizes high-dimensional speech embeddings in 2D space, to identify characteristics for voice synthesis}
+visualization revealed important characteristics of the FSQ tokenizer.
 Examining 100 speech samples from each of three speakers in the VoxCeleb1 dataset \cite{nagrani2017voxceleb}
 showed that before quantization, the Encoder$_1$ outputs exhibit distinguishable distributions between different speakers (Figure \ref{fig:fsq}(a)).
 In contrast, after quantization, these distributions become nearly indistinguishable (Figure \ref{fig:fsq}(b)),

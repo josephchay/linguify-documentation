@@ -3,7 +3,7 @@
 
 \subsubsection{Adaptability Across Domains}
 
-To evaluate domain adaptability, the model was tested across specialized and general domains,
+To evaluate domain adaptability, Linguify was tested across specialized and general domains,
 with results presented in Table~\ref{tab:domain-adaptability}.
 The evaluation used the metrics: accuracy, precision, recall, F1-score, domain coverage, and hallucination rate.
 
@@ -25,7 +25,7 @@ The evaluation used the metrics: accuracy, precision, recall, F1-score, domain c
    \label{tab:domain-adaptability}
 \end{table}
 
-The model demonstrated superior performance in specialized domains compared to general content.
+Linguify demonstrated superior performance in specialized domains compared to general content.
 Finance (Tax) domain achieved the highest accuracy (93.5\%) and F1-score (93.0\%), with a low hallucination rate of 3.2\%.
 Medical domain followed closely with 91.8\% accuracy and 90.9\% F1-score.
 The general domain showed notably lower performance across all metrics, with 82.4\% accuracy and a higher hallucination rate of 8.7\%.
@@ -36,7 +36,7 @@ The higher domain coverage in specialized fields (96.7\% for Finance, 94.5\% for
 compared to general content (85.2\%) suggests that the FSQ-based tokenizer \cite{mentzer2024finite}
 more effectively captures domain-specific semantic information.
 
-The disparity between specialized and general domain performance also reflects the challenges in balancing
-domain-specific and general speech synthesis capabilities,
+The disparity between specialized and general domain performance reflects the challenges in balancing
+domain-specific and generalization capabilities,
 a phenomenon similarly observed in other TTS models \cite{anastassiou2024seed, ju2024naturalspeech3}.
 This suggests potential benefits from domain-specific fine-tuning for applications requiring extensive general domain coverage.

@@ -1,5 +1,6 @@
 Appendix
 - You can inform about "back-office" tasks will be the first to be revolutionized by AI. Anything that will not be seen will be taken over by AI, so that humans can focus more on "front-office" and creative tasks
+- Address the limitation of providing speech datasets due to large size and cost
 
 Presentation
 - Talk about out-of-subject information about AI. Address on how like the "back-office" revolutionized by AI thing.
@@ -12,6 +13,9 @@ Abstract and Introduction
 Results
 - Benchmark comparison
 - Ablation Studies
+
+Conclusion
+- Heavier weight was done on the "TTS" part of the system because it is the most delicate, and recent invention part of the system.
 
 Future Works
 - Mention to use of Diffusion Models / Transformers

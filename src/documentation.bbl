@@ -263,14 +263,14 @@ L.~Ouyang, J.~Wu, X.~Jiang, D.~Almeida, C.~L. Wainwright, P.~Mishkin, C.~Zhang,
   Processing Systems}, ser. NIPS '22.\hskip 1em plus 0.5em minus 0.4em\relax
   Red Hook, NY, USA: Curran Associates Inc., 2022.
 
+\bibitem{qin2023openvoice}
+Z.~Qin, W.~Zhao, X.~Yu, and X.~Sun, ``Openvoice: Versatile instant voice
+  cloning,'' \emph{CoRR}, vol. abs/2312.01479, 2023.
+
 \bibitem{chen2023enhanced}
 Y.~Chen, S.~Zheng, H.~Wang, L.~Cheng, Q.~Chen, and J.~Qi, ``An enhanced res2net
   with local and global feature fusion for speaker verification,''
   \emph{Interspeech}, 2023.
-
-\bibitem{qin2023openvoice}
-Z.~Qin, W.~Zhao, X.~Yu, and X.~Sun, ``Openvoice: Versatile instant voice
-  cloning,'' \emph{CoRR}, vol. abs/2312.01479, 2023.
 
 \bibitem{2noise2024}
 2noise, ``Chattts,'' \emph{https://github.com/2noise/ChatTTS}, 2024.

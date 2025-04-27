@@ -26,7 +26,7 @@ flow to match the vector field $\omega_t$ defined by:
 \end{align}
 
 where $X_0 \sim \mathcal{N}(0, I)$ and $X_1 \sim q(X)$.
-A causal convolutional Transformer UNet learns this ODE with up-sampled tokens $\mu$,
+We implement a convolutional Transformer 1D U-Net (Figure \ref{fig:transformer-unet}) learns this ODE with up-sampled tokens $\mu$,
 masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as conditions:
 
 \begin{equation}
@@ -36,7 +36,8 @@ masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as
     \end{split}
 \end{equation}
 
-The UNet parameters $\theta$ are optimized by minimizing the L1 loss between predicted and ground-truth ODEs. Classifier-free guidance \cite{ho2022classifier} is implemented at inference time with strength $\beta = 0.7$ and 10 flow estimation steps.
+The U-Net parameters $\theta$ are optimized by minimizing the L1 loss between predicted and ground-truth ODEs.
+Classifier-free guidance \cite{ho2022classifier} is implemented at inference time with strength $\beta = 0.7$ and 10 flow estimation steps.
 
 To enable streaming synthesis, four attention mask types are implemented:
 \begin{itemize}

@@ -1,3 +1,6 @@
+Overall
+- keep mention about novelty and SOTA for your work.
+
 Appendix
 - You can inform about "back-office" tasks will be the first to be revolutionized by AI. Anything that will not be seen will be taken over by AI, so that humans can focus more on "front-office" and creative tasks
 - Address the limitation of providing speech datasets due to large size and cost

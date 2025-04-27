@@ -1,0 +1,25 @@
+\subsection{Conventional RAG Architecture}
+\label{subsec:conventional-rag-architecture}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{appendix/figures/conventional-rag}
+	\caption{Conventional RAG architecture using LangGraph}
+    \label{fig:conventional-rag}
+\end{figure}
+
+Figure \ref{fig:conventional-rag} illustrates the traditional RAG workflow using LangGraph.
+The system featured a query routing component to direct questions to domain-specific knowledge sources \cite{karpukhin2020dense},
+and a document filtering mechanism to eliminate irrelevant content \cite{perez2019finding}.
+
+The architecture originally included self-reflective components for hallucination
+detection and answer quality assessment, inspired by recent work on model
+self-evaluation \cite{wang2018evidence}.
+Likewise, we experimented with Hypothetical Document Embeddings (HyDE)
+as an alternative retrieval strategy \cite{guu2020realm}.
+
+However, implementation revealed significant limitations: the most LLM models' heavily
+restricted context window proved inadequate for effective self-reflection,
+and HyDE consistently underperformed compared to standard retrieval methods in our call center domain.
+These findings led to the development of our improved architecture in Figure \ref{fig:sr-rag},
+which addresses these limitations while enhancing overall system performance.

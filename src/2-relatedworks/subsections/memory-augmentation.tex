@@ -1,0 +1,5 @@
+\subsection{Memory-Augmented Architectures}
+
+Memory networks \cite{weston2015memory, sukhbaatar2015end} represent an early approach to augmenting neural networks with external memory, conceptually similar to how call center AI might access a knowledge base during customer interactions. Recent work by Févry et al. \cite{fevry2020entities} investigated retrieving trained entity embeddings rather than raw text. Dialogue models have been enhanced to generate more factual content by attending over fact embeddings \cite{ghazvininejad2018knowledge, fan2020augmenting} or by conditioning generators on retrieved text \cite{dinan2019wizard}, which helps ensure accurate information delivery in customer service scenarios.
+
+Ghazvininejad et al. \cite{ghazvininejad2018knowledge} and Fan et al. \cite{fan2020augmenting} showed how incorporating factual knowledge improves response generation—crucial for call centers where providing incorrect information can damage customer trust. A key advantage of raw text memory is that it remains human-readable and human-writable, enabling call center managers to update knowledge bases without requiring model retraining.

@@ -8,7 +8,9 @@
     \label{fig:training-accuracy}
 \end{figure}
 
-Training was conducted with representations of Speaker Identification (SID) task both before and after quantization,
+Training was conducted with representations of
+Speaker Identification (SID)\footnote{SID evaluates speaker recognition capabilities, essential for zero-shot synthesis.}
+task both before and after quantization,
 following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.
 Figure \ref{fig:training-accuracy} displays our accuracy curves results,
 clearly showing that the SID layer with quantized tokens fails to converge (positive outcome).
@@ -19,41 +21,42 @@ as highlighted in recent works \cite{ju2024naturalspeech3, qin2023openvoice}.
 
 \begin{algorithm}
 \caption{LinguifyTTS Training Algorithm}
-\begin{algorithmic}[1]
-\Procedure{Train}{model, opt, sched, train\_data, cv\_data}
-    \State Initialize $step \gets 0$, $epoch \gets 0$
-    \For{$epoch = 0$ \textbf{to} $max\_epochs$}
-        \State Set model to training mode
-        \For{each $batch$ in $train\_data$}
-            \If{join condition met}
-                \State \textbf{break}
-            \EndIf
+    \begin{algorithmic}[1]
+        \Procedure{Train}{model, opt, sched, train\_data, cv\_data}
+            \State Initialize $step \gets 0$, $epoch \gets 0$
+            \For{$epoch = 0$ \textbf{to} $max\_epochs$}
+                \State Set model to training mode
+                \For{each $batch$ in $train\_data$}
+                    \If{join condition met}
+                        \State \textbf{break}
+                    \EndIf
 
-            \If{using DDP \textbf{and} not gradient sync step}
-                \State $context \gets model.no\_sync()$
-            \Else
-                \State $context \gets nullcontext()$
-            \EndIf
+                    \If{using DDP \textbf{and} not gradient sync step}
+                        \State $context \gets model.no\_sync()$
+                    \Else
+                        \State $context \gets nullcontext()$
+                    \EndIf
 
-            \State \textbf{with} $context$:
-            \State \hspace{1em}$loss \gets$ forward\_pass(model, batch)
-            \State \hspace{1em}backward\_pass(loss)
+                    \State \textbf{with} $context$:
+                    \State \hspace{1em}$loss \gets$ forward\_pass(model, batch)
+                    \State \hspace{1em}backward\_pass(loss)
 
-            \If{gradient accumulation complete}
-                \State update\_parameters(model, optimizer)
-                \State update\_learning\_rate(scheduler)
-                \State $step \gets step + 1$
-            \EndIf
+                    \If{gradient accumulation complete}
+                        \State update\_parameters(model, optimizer)
+                        \State update\_learning\_rate(scheduler)
+                        \State $step \gets step + 1$
+                    \EndIf
 
-            \If{save interval reached}
+                    \If{save interval reached}
+                        \State evaluate(model, cv\_data)
+                        \State save\_checkpoint(model, step)
+                    \EndIf
+                \EndFor
+
                 \State evaluate(model, cv\_data)
-                \State save\_checkpoint(model, step)
-            \EndIf
-        \EndFor
-
-        \State evaluate(model, cv\_data)
-        \State save\_checkpoint(model, epoch)
-    \EndFor
-\EndProcedure
-\end{algorithmic}
+                \State save\_checkpoint(model, epoch)
+            \EndFor
+        \EndProcedure
+    \end{algorithmic}
+    \label{alg:tts-training}
 \end{algorithm}

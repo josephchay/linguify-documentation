@@ -86,15 +86,11 @@ Our refined architecture enables building a unified model for both streaming and
 The difference between these modes lies in the sequence construction for the language model:
 
 \begin{itemize}
-    \item For the Non-Streaming mode, the \enquote{start of sequence} token $S$, all text tokens, \enquote{turn of speech} token $T$, all speech tokens,
-    and the \enquote{end of sequence} token $E$ are concatenated sequentially, as shown in the bottom of Figure \ref{fig:unified-ts-lm}.
-    Ignore tokens indicate that their losses are excluded when minimizing the cross-entropy objective function.
+    \item \textbf{Non-Streaming mode:} Concatenates $S$ token, all text tokens, $T$ token, all speech tokens, and $E$ token sequentially.
+    Losses from ignore tokens are excluded from cross-entropy minimization.
 
-    \item For the Streaming mode, text and speech tokens are mixed in a pre-defined ratio of $N:M$,
-    meaning every $N$ text tokens are followed by $M$ speech tokens, as seen in the top of Figure \ref{fig:unified-ts-lm}.
-    If the next token is a text token, the model predicts a filling token,
-    indicating that the next $N$ text tokens should be concatenated at inference time.
-    Once text tokens are exhausted, the \enquote{turn of speech} token $T$ and the remaining speech tokens are concatenated sequentially.
+    \item \textbf{Streaming mode:} Mixes text and speech tokens in $N$:$M$ ratio.
+    The model predicts filling tokens for upcoming text, and after text exhaustion, appends $T$ token followed by remaining speech tokens.
 \end{itemize}
 
 By training the text-speech LM on both sequence types simultaneously,

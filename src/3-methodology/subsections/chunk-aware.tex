@@ -10,9 +10,16 @@
 
 To enable streaming synthesis, which allows real-time, interruptable speech generation as text is being received,
 four specialized attention mask types are strategically implemented in the model architecture (Figure \ref{fig:chunk-aware}).
-These masks control the information flow within the attention mechanisms of the Transformer-based components,
+They control the information flow within the attention mechanisms of the Transformer-based components,
 creating different trade-offs between interruptable and synthesis quality.
 The mask selection directly affects how much future context each frame can access during generation:
+
+\begin{itemize}
+    \item \textbf{Non-causal Mask}: Attends to all frames for offline mode
+    \item \textbf{Full-causal Mask}: Attends only to past frames for lowest latency
+    \item \textbf{Chunk-M Mask}: Attends to past and $M$ future frames
+    \item \textbf{Chunk-2M Mask}: Extends context for better quality at higher latency
+\end{itemize}
 
 \begin{figure}[htbp]
     \centering

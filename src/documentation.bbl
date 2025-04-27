@@ -46,9 +46,9 @@ D.~Zhang, S.~Li, X.~Zhang, J.~Zhan, P.~Wang, Y.~Zhou, and X.~Qiu, ``Speechgpt:
   abilities,'' \emph{EMNLP (Findings)}, pp. 15\,757--15\,773, 2023.
 
 \bibitem{dang2024livespeech}
-T.~Dang, D.~Aponte, D.~N. Tran, and K.~Koishida, ``Livespeech: Low-latency
+T.~Dang, D.~Aponte, D.~Tran, and K.~Koishida, ``Livespeech: Low-latency
   zero-shot text-to-speech via autoregressive modeling of audio discrete
-  codes,'' \emph{CoRR}, vol. abs/2406.02897, 2024.
+  codes,'' 09 2024, pp. 3395--3399.
 
 \bibitem{wang2017tacotron}
 Y.~Wang, R.~J. Skerry-Ryan, D.~Stanton, Y.~Wu, R.~J. Weiss, N.~Jaitly, Z.~Yang,
@@ -189,14 +189,24 @@ Y.~Chen, Z.~Niu, Z.~Ma, K.~Deng, C.~Wang, J.~Zhao, K.~Yu, and X.~Chen,
   matching,'' \emph{CoRR}, vol. abs/2410.06885, 2024.
 
 \bibitem{anastassiou2024seed}
+\BIBentryALTinterwordspacing
 P.~Anastassiou, J.~Chen, J.~Chen, Y.~Chen, Z.~Chen, Z.~Chen, J.~Cong, L.~Deng,
-  C.~Ding, L.~Gao \emph{et~al.}, ``Seed-tts: A family of high-quality versatile
-  speech generation models,'' \emph{CoRR}, vol. abs/2406.02430, 2024.
+  C.~Ding, L.~Gao, M.~Gong, P.~Huang, Q.~Huang, Z.~Huang, Y.~Huo, D.~Jia,
+  C.~Li, F.~Li, H.~Li, J.~Li, X.~Li, X.~Li, L.~Liu, S.~Liu, S.~Liu, X.~Liu,
+  Y.~Liu, Z.~Liu, L.~Lu, J.~Pan, X.~Wang, Y.~Wang, Y.~Wang, Z.~Wei, J.~Wu,
+  C.~Yao, Y.~Yang, Y.~Yi, J.~Zhang, Q.~Zhang, S.~Zhang, W.~Zhang, Y.~Zhang,
+  Z.~Zhao, D.~Zhong, and X.~Zhuang, ``Seed-tts: A family of high-quality
+  versatile speech generation models,'' 2024. [Online]. Available:
+  \url{https://arxiv.org/abs/2406.02430}
+\BIBentrySTDinterwordspacing
 
 \bibitem{guo2024fireredtts}
-H.~Guo, K.~Liu, F.~Shen, Y.-C. Wu, F.-L. Xie, K.~Xie, and K.~Xu, ``Fireredtts:
-  A foundation text-to-speech framework for industry-level generative speech
-  applications,'' \emph{CoRR}, vol. abs/2409.03283, 2024.
+\BIBentryALTinterwordspacing
+H.-H. Guo, Y.~Hu, K.~Liu, F.-Y. Shen, X.~Tang, Y.-C. Wu, F.-L. Xie, K.~Xie, and
+  K.-T. Xu, ``Fireredtts: A foundation text-to-speech framework for
+  industry-level generative speech applications,'' 2025. [Online]. Available:
+  \url{https://arxiv.org/abs/2409.03283}
+\BIBentrySTDinterwordspacing
 
 \bibitem{hurst2024gpt}
 A.~Hurst, A.~Lerer, A.~P. Goucher, A.~Perelman, A.~Ramesh, A.~Clark, A.~Ostrow,
@@ -216,13 +226,17 @@ M.~Lajszczak, G.~C\'{a}mbara, Y.~Li, F.~Beyhan, A.~van Korlaar, F.~Yang,
 
 \bibitem{dekel2024speak}
 A.~Dekel, S.~Shechtman, R.~Fernandez, D.~Haws, Z.~Kons, and R.~Hoory, ``Speak
-  while you think: Streaming speech synthesis during text generation,''
-  \emph{ICASSP}, pp. 11\,931--11\,935, 2024.
+  while you think: Streaming speech synthesis during text generation,'' in
+  \emph{ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech
+  and Signal Processing (ICASSP)}, 2024, pp. 11\,931--11\,935.
 
 \bibitem{su2024roformer}
-J.~Su, M.~H.~M. Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu, ``Roformer: Enhanced
-  transformer with rotary position embedding,'' \emph{Neurocomputing}, vol.
-  568, p. 127063, 2024.
+\BIBentryALTinterwordspacing
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu, ``Roformer: Enhanced
+  transformer with rotary position embedding,'' \emph{Neurocomput.}, vol. 568,
+  no.~C, Feb. 2024. [Online]. Available:
+  \url{https://doi.org/10.1016/j.neucom.2023.127063}
+\BIBentrySTDinterwordspacing
 
 \bibitem{touvron2023llama}
 H.~Touvron, T.~Lavril, G.~Izacard, X.~Martinet, M.-A. Lachaux, T.~Lacroix,
@@ -240,20 +254,29 @@ Y.~Jiang, T.~Wang, H.~Wang, C.~Gong, Q.~Liu, Z.~Huang, L.~Wang, and J.~Dang,
 J.~Ho and T.~Salimans, ``Classifier-free diffusion guidance,'' \emph{arXiv
   preprint arXiv:2207.12598}, 2022.
 
-\bibitem{nichol2021improved}
-A.~Q. Nichol and P.~Dhariwal, ``Improved denoising diffusion probabilistic
-  models,'' \emph{International Conference on Machine Learning}, pp.
-  8162--8171, 2021.
+\bibitem{ouyang2022traininglm}
+L.~Ouyang, J.~Wu, X.~Jiang, D.~Almeida, C.~L. Wainwright, P.~Mishkin, C.~Zhang,
+  S.~Agarwal, K.~Slama, A.~Ray, J.~Schulman, J.~Hilton, F.~Kelton, L.~Miller,
+  M.~Simens, A.~Askell, P.~Welinder, P.~Christiano, J.~Leike, and R.~Lowe,
+  ``Training language models to follow instructions with human feedback,'' in
+  \emph{Proceedings of the 36th International Conference on Neural Information
+  Processing Systems}, ser. NIPS '22.\hskip 1em plus 0.5em minus 0.4em\relax
+  Red Hook, NY, USA: Curran Associates Inc., 2022.
+
+\bibitem{chen2023enhanced}
+Y.~Chen, S.~Zheng, H.~Wang, L.~Cheng, Q.~Chen, and J.~Qi, ``An enhanced res2net
+  with local and global feature fusion for speaker verification,''
+  \emph{Interspeech}, 2023.
+
+\bibitem{qin2023openvoice}
+Z.~Qin, W.~Zhao, X.~Yu, and X.~Sun, ``Openvoice: Versatile instant voice
+  cloning,'' \emph{CoRR}, vol. abs/2312.01479, 2023.
 
 \bibitem{2noise2024}
 2noise, ``Chattts,'' \emph{https://github.com/2noise/ChatTTS}, 2024.
 
 \bibitem{RVC-Boss2024}
 RVC-Boss, ``Gpt-sovits,'' \emph{https://github.com/RVC-Boss/GPT-SoVITS}, 2024.
-
-\bibitem{qin2023openvoice}
-Z.~Qin, W.~Zhao, X.~Yu, and X.~Sun, ``Openvoice: Versatile instant voice
-  cloning,'' \emph{CoRR}, vol. abs/2312.01479, 2023.
 
 \bibitem{lyth2024natural}
 D.~Lyth and S.~King, ``Natural language guidance of high-fidelity
@@ -277,16 +300,5 @@ A.~Radford, J.~W. Kim, T.~Xu, G.~Brockman, C.~McLeavey, and I.~Sutskever,
 \bibitem{nagrani2017voxceleb}
 A.~Nagrani, J.~S. Chung, and A.~Zisserman, ``Voxceleb: a large-scale speaker
   identification dataset,'' \emph{Interspeech}, pp. 2616--2620, 2017.
-
-\bibitem{yang2024large}
-S.-w. Yang, H.-J. Chang, Z.~Huang, A.~T. Liu, C.-I. Lai, H.~Wu, J.~Shi,
-  X.~Chang, H.-S. Tsai, W.-C. Huang \emph{et~al.}, ``A large-scale evaluation
-  of speech foundation models,'' \emph{IEEE/ACM Transactions on Audio, Speech,
-  and Language Processing}, 2024.
-
-\bibitem{chen2023enhanced}
-Y.~Chen, S.~Zheng, H.~Wang, L.~Cheng, Q.~Chen, and J.~Qi, ``An enhanced res2net
-  with local and global feature fusion for speaker verification,''
-  \emph{Interspeech}, 2023.
 
 \end{thebibliography}

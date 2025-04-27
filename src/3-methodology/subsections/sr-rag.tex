@@ -1,10 +1,9 @@
 \subsection{Self-Reflective RAG Architecture}
 \label{subsec:sr-rag-architecture}
-
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{3-methodology/figures/sr-rag}
-	\caption{Self-Reflective (SR)-RAG Pipeline Architecture of Linguify.
+    \caption{Self-Reflective (SR)-RAG Pipeline Architecture of Linguify.
         (a) Query Analysis phase implements preliminary processing and routing logic,
         where incoming questions undergo prompt preprocessing followed by conditional routing to either
         retrieve from the vectorstore or employ direct generation fallback.
@@ -17,31 +16,19 @@
     \label{fig:sr-rag}
 \end{figure}
 
-We proposed our novel Self-Reflective (SR)-RAG architecture in Figure \ref{fig:sr-rag} with multiple novel enhancements
-to the standard Retrieval-Augmented Generation (RAG) architecture \cite{lewis2019bart}.
-with query rewriting with chat context window history,
-a router for datasource selection, and retrieval optimization techniques:
+We proposed our novel Self-Reflective (SR)-RAG architecture in Figure \ref{fig:sr-rag} with multiple enhancements
+to the standard Retrieval-Augmented Generation architecture \cite{lewis2019bart}.
+Let $q$ represent the user query, $D$ the document corpus, and $R(q,D)$ the retrieval function
+that returns the top-k documents $\{d_1, d_2, ..., d_k\}$.
+Our SR-RAG framework optimizes the generation process through:
 
-1. \textbf{Multi-stage relevance evaluation}: After document retrieval, a dedicated \enquote{Grade Document}
-component assesses document relevance, creating a more reliable
-filtering mechanism than our previous approach \cite{petroni2020context}.
+1. \textbf{Multi-stage relevance evaluation}: We implement a document relevance function $G_r(d_i, q) \rightarrow [0,1]$ that scores each retrieved document's relevance to the query, filtering out irrelevant content when $G_r(d_i, q) < \tau_r$ where $\tau_r$ is a relevance threshold \cite{petroni2020context}.
 
-2. \textbf{Adaptive retry strategy}: When documents are deemed irrelevant,
-the system implements a controlled retry mechanism that transforms the query
-and attempts retrieval again, rather than immediately
-falling back to generation \cite{wang2018r}.
+2. \textbf{Adaptive retry strategy}: When insufficient relevant documents are retrieved, we apply query transformation $T(q) \rightarrow q'$ and perform subsequent retrieval $R(q',D)$ rather than defaulting to non-augmented generation \cite{wang2018r}.
 
-3. \textbf{Dual self-reflection components}: The hallucination detection and
-answer usefulness evaluation components work in tandem to verify response quality,
-addressing the limitations we previously
-encountered with self-reflection \cite{weston2018retrieve}.
+3. \textbf{Dual self-reflection components}: We employ both hallucination detection $H(a,\{d_i\}) \rightarrow [0,1]$ and answer usefulness evaluation $U(a,q) \rightarrow [0,1]$ where $a$ is the generated answer, enabling iterative refinement when $H(a,\{d_i\}) > \tau_h$ or $U(a,q) < \tau_u$ \cite{weston2018retrieve}.
 
-4. \textbf{Enhanced HyDE integration}: The improved architecture better
-integrates Hypothetical Document Embeddings within the workflow,
-making it a complementary rather than alternative retrieval strategy \cite{guu2020realm}.
+4. \textbf{Enhanced HyDE integration}: We generate a hypothetical document $h = M(q)$ based on the query, and incorporate it in the retrieval process with $R(E(h),D)$ where $E(·)$ is the embedding function \cite{guu2020realm}.
 
-Given the strict computational constraints and limited access to high-performance computing resources available for this research and development,
-our implementation necessarily employed the LLaMA 3.2B model.
-While larger, more parameter-dense models would have been preferable for optimizing retrieval-augmented task performance,
-hardware limitations and processing capacity restrictions compelled the adoption of this smaller variant to ensure experimental feasibility
-within our resource-constrained research environment.
+Given computational constraints, we implemented SR-RAG using LLaMA 3.2B,
+though larger models would theoretically yield superior performance for knowledge-intensive tasks.

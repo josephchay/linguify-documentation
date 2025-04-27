@@ -18,54 +18,42 @@ systems where voice characteristics should be controlled independently from spee
 as highlighted in recent works \cite{ju2024naturalspeech3, qin2023openvoice}.
 
 \begin{algorithm}
-    \caption{LinguifyTTS Training Algorithm}
-    \begin{algorithmic}[1]
-    \Procedure{Train}{$model, optimizer, scheduler, train\_loader, cv\_loader$}
-        \State Initialize $step \gets 0, epoch \gets 0$
-        \For{$epoch \gets 0$ to $max\_epochs$}
-            \State Set $model$ to training mode
-            \For{$batch\_dict$ in $train\_loader$}
-                \If{join\_condition\_met($group\_join$)}
-                    \State \textbf{break}
-                \EndIf
-                    \If{using\_DDP \textbf{and} not gradient\_sync\_step}
-                        \State $context \gets model.no\_sync()$
-                    \Else
-                        \State $context \gets nullcontext()$
-                    \EndIf
+\caption{LinguifyTTS Training Algorithm}
+\begin{algorithmic}[1]
+\Procedure{Train}{model, opt, sched, train\_data, cv\_data}
+    \State Initialize $step \gets 0$, $epoch \gets 0$
+    \For{$epoch = 0$ \textbf{to} $max\_epochs$}
+        \State Set model to training mode
+        \For{each $batch$ in $train\_data$}
+            \If{join condition met}
+                \State \textbf{break}
+            \EndIf
 
-                    \State \textbf{with} $context$:
-                        \State $loss \gets$ forward\_pass($model, batch\_dict$)
-                        \State backward\_pass($loss$)
+            \If{using DDP \textbf{and} not gradient sync step}
+                \State $context \gets model.no\_sync()$
+            \Else
+                \State $context \gets nullcontext()$
+            \EndIf
 
-                    \If{gradient\_accumulation\_complete}
-                        \State update\_parameters($model, optimizer$)
-                        \State update\_learning\_rate($scheduler$)
-                        \State $step \gets step + 1$
-                    \EndIf
+            \State \textbf{with} $context$:
+            \State \hspace{1em}$loss \gets$ forward\_pass(model, batch)
+            \State \hspace{1em}backward\_pass(loss)
 
-                    \If{save\_interval\_reached}
-                        \State evaluate($model, cv\_loader$)
-                        \State save\_checkpoint($model, step$)
-                    \EndIf
-                \EndFor
+            \If{gradient accumulation complete}
+                \State update\_parameters(model, optimizer)
+                \State update\_learning\_rate(scheduler)
+                \State $step \gets step + 1$
+            \EndIf
 
-                \State evaluate($model, cv\_loader$)
-                \State save\_checkpoint($model, epoch$)
-            \EndFor
-        \EndProcedure
+            \If{save interval reached}
+                \State evaluate(model, cv\_data)
+                \State save\_checkpoint(model, step)
+            \EndIf
+        \EndFor
 
-        \Procedure{Evaluate}{$model, cv\_loader$}
-            \State Set $model$ to evaluation mode
-            \State $total\_loss \gets 0, total\_samples \gets 0$
-            \For{$batch\_dict$ in $cv\_loader$}
-                \State $batch\_loss \gets$ forward\_pass($model, batch\_dict$)
-                \State $total\_loss \gets total\_loss + batch\_loss \times batch\_size$
-                \State $total\_samples \gets total\_samples + batch\_size$
-            \EndFor
-            \State $avg\_loss \gets total\_loss / total\_samples$
-            \State log\_metrics($avg\_loss$)
-        \EndProcedure
-    \end{algorithmic}
-    \label{alg:tts-training}
+        \State evaluate(model, cv\_data)
+        \State save\_checkpoint(model, epoch)
+    \EndFor
+\EndProcedure
+\end{algorithmic}
 \end{algorithm}

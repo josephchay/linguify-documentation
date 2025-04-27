@@ -1,14 +1,27 @@
-\subsection{Chunk-aware Flow Matching}
+\subsection{Chunk-aware Flow Matching and Interruption}
 \label{subsec:chunk-aware-flow-matching}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{3-methodology/figures/chunk-aware}
+	\caption{Chunk-Aware Flow Matching Model}
+    \label{fig:chunk-aware}
+\end{figure}
+
+To enable streaming synthesis, which allows real-time, interruptable speech generation as text is being received,
+four specialized attention mask types are strategically implemented in the model architecture (Figure \ref{fig:chunk-aware}).
+These masks control the information flow within the attention mechanisms of the Transformer-based components,
+creating different trade-offs between interruptable and synthesis quality.
+The mask selection directly affects how much future context each frame can access during generation:
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{3-methodology/figures/transformer-unet}
 	\caption{Linguify Transformer 1D U-Net Architecture.
-    Features an encoder path (left) that reduces spatial dimensions while increasing feature depth (16→32→64→128→256),
-    and a decoder path (right) that restores spatial information. Skip connections (\purplecirclesymbol) transfer feature maps between corresponding encoder
-    and decoder levels, preserving fine details critical for precise segmentation.
-    This design effectively combines contextual information and spatial precision for pixel-wise classification tasks.
+        Features an encoder path (left) that reduces spatial dimensions while increasing feature depth (16→32→64→128→256),
+        and a decoder path (right) that restores spatial information. Skip connections (\purplecirclesymbol) transfer feature maps between corresponding encoder
+        and decoder levels, preserving fine details critical for precise segmentation.
+        This design effectively combines contextual information and spatial precision for pixel-wise classification tasks.
     }
     \label{fig:transformer-unet}
 \end{figure}
@@ -38,14 +51,6 @@ masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as
 
 The U-Net parameters $\theta$ are optimized by minimizing the L1 loss between predicted and ground-truth ODEs.
 Classifier-free guidance \cite{ho2022classifier} is implemented at inference time with strength $\beta = 0.7$ and 10 flow estimation steps.
-
-To enable streaming synthesis, four attention mask types are implemented:
-\begin{itemize}
-    \item \textbf{Non-causal Mask}: Attends to all frames for offline mode
-    \item \textbf{Full-causal Mask}: Attends only to past frames for lowest latency
-    \item \textbf{Chunk-M Mask}: Attends to past and $M$ future frames
-    \item \textbf{Chunk-2M Mask}: Extends context for better quality at higher latency
-\end{itemize}
 
 These masks are randomly sampled during training, enabling a single model to support various deployment scenarios
 while benefiting from implicit self-distillation between different mask configurations.

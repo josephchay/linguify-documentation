@@ -1,0 +1,28 @@
+\subsection{Latency Analysis for Streaming and Non-Streaming Modes}
+\label{subsec:latency-analysis-for-modes}
+
+First-package latency is a critical metric for streaming synthesis models,
+significantly affecting user experience, especially in LLM-based voice chat applications such as GPT-4o \cite{hurst2024gpt}.
+In the context of TTS, the to-synthesize text is known in advance, and latency comes from speech token generation,
+Mel spectrogram reconstruction, and waveform synthesis.
+The first-package latency $L_{TTS}$ can be expressed as:
+
+\begin{equation}
+    L_{TTS} = M \cdot d_{lm} + M \cdot d_{fm} + M \cdot d_{voc}
+\end{equation}
+
+where $d_{lm}$ denotes the computation time for the LM to generate one speech token,
+$d_{fm}$ represents the computation time of the Flow Matching model to generate the Mel spectrogram frames for one speech token,
+and $d_{voc}$ stands for the computation time of the vocoder to synthesize waveforms corresponding to one speech token.
+
+In the context of LLM-based voice chat, the length of first-package-required text should also be considered,
+and the first-package latency $L_{Chat}$ becomes:
+
+\begin{equation}
+    L_{Chat} \leq N \cdot d_{llm} + L_{TTS}
+\end{equation}
+
+where $d_{llm}$ represents the computation time of an LLM to generate one text token.
+Since multi-character tokens are masked out in the text tokenizer, the text tokens used by text LLMs
+always encode longer raw text than those of the presented model.
+Thus, the first-package latency $L_{Chat}$ must be lower than the summation of $N \cdot d_{llm}$ and $L_{TTS}$.

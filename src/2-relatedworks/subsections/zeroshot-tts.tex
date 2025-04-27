@@ -5,7 +5,9 @@ Contemporary zero-shot TTS approaches fall into three main categories:
 
 \subsubsection{Codec Language Models}
 
-These models utilize speech codec models to extract discrete speech representations \cite{zeghidour2022soundstream, defossez2023high, du2024funcodec} and employ autoregressive \cite{wang2023neural, kharitonov2023speak, song2024ella, du2024chenpeng, xin2024rall, chen2024vall, han2024vall} or masked \cite{wang2024maskgct} language models to predict speech tokens.
+These models utilize speech codec models to extract discrete speech representations \cite{zeghidour2022soundstream, defossez2023high, du2024funcodec}
+and employ autoregressive \cite{wang2023neural, kharitonov2023speak, song2024ella, du2024chenpeng, xin2024rall, chen2024vall, han2024vall}
+or masked \cite{wang2024maskgct} language models to predict speech tokens.
 These tokens are then synthesized to waveforms via codec vocoders \cite{okamoto2023wavenext, siuzdak2024vocos}.
 Recent work has also explored continuous speech representations \cite{meng2024autoregressive}.
 Language model-based TTS can generate varied and prosody-consistent speech through autoregressive sampling.

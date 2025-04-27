@@ -7,6 +7,7 @@ Presentation
 
 Abstract and Introduction
 - Mention the term "zero-shot", "low-latency", "interruptible"
+- Balking (refusing to join the queue) and reneging (leaving the queue after entering) are considered.
 
 Results
 - Benchmark comparison

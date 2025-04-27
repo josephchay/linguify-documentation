@@ -1,2 +1,17 @@
 \subsection{Data Formatting}
 \label{subsec:data-formatting}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{4-data-preprocessing/figures/data-formatting}
+	\caption{Data Formatting using Instruction-tuning Process Flow.}
+    \label{fig:data-formatting}
+\end{figure}
+
+Our data preprocessing pipeline in Figure \ref{fig:data-formatting},
+raw data instances are first decomposed into discrete \enquote{Query} and \enquote{Response} components,
+enabling a structured transformation of unorganized inputs into agent-ready formats.
+This bifurcation facilitates targeted conditioning of the model architecture by separately modeling
+input prompts and expected outputs, a strategy shown to enhance alignment and downstream generalization \cite{ouyang2022traininglm}.
+The processed Query and Response pairs are then fed into the agent model architecture,
+where an integration mechanism synthesizes them into a unified representation optimized for task-specific objectives.

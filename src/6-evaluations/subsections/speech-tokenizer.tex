@@ -3,28 +3,27 @@
 
 \begin{table}[t]
     \centering
-    \resizebox{\linewidth}{!}{%
-        \begin{tabular}{lcccccc}
+    \resizebox{\linewidth}{!}{
+        \begin{tabular}{lccc}
         \toprule
-        \multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{Codebook}} & \multicolumn{4}{c}{\textbf{ASR Error Rate (\%)}} \\
-        \cmidrule(r){2-3} \cmidrule(r){4-7}
-        & \textbf{Size} & \textbf{Util.} & \textbf{C.V. EN} & \textbf{C.V. CN} & \textbf{Fluers EN} & \textbf{Fluers CN} \\
+        \multirow{2}{*}{\textbf{Method}} & \multicolumn{1}{c}{\textbf{Codebook}} & \multicolumn{2}{c}{\textbf{ASR Error Rate (\%)}} \\
+        \cmidrule(r){2-2} \cmidrule(r){3-4}
+        & \textbf{Size / Util.} & \textbf{C.V. EN} & \textbf{Fluers EN} \\
         \midrule
-        \textbf{VQ}  & 4,096  & 963 (23\%)     & 18.26 & 11.56 & 7.65 & 5.03 \\
-        \textbf{FSQ} & 6,561 & 6,561 (100\%) & 10.67 & 7.29  & 6.58 & 4.43 \\
+        \textbf{VQ}  & 4,096 / 963 (23\%)     & 18.26 & 7.65 \\
+        \textbf{FSQ} & 6,561 / 6,561 (100\%) & 10.67 & 6.58 \\
         \bottomrule
-        \end{tabular}%
+        \end{tabular}
     }
     \vspace{2em}
-    \caption{Comparison of VQ and FSQ inside Sensevoice-large encoder. (C.V. stands for the CommonVoice benchmarks.)}
+    \caption{Evaluation of VQ and FSQ within the encoder. (C.V. refers to the CommonVoice English benchmark.)}
     \label{tab:fsqres}
 \end{table}
-
 
 An in-depth evaluation of the speech tokenizer was conducted to assess its effectiveness in codebook utilization,
 information preservation, and speaker independence—all critical properties for a high-quality speech synthesis system.
 Table \ref{tab:fsqres} presents a comparison between the Vector Quantization (VQ) \cite{zeghidour2022soundstream} and Finite Scalar
-Quantization (FSQ) \cite{mentzer2024finite} approaches when integrated into the SenseVoice-large encoder.
+Quantization (FSQ) \cite{mentzer2024finite} approaches when integrated into the encoder.
 
 \begin{figure}[htbp]
     \centering
@@ -46,16 +45,8 @@ similar to findings in other neural codec models \cite{defossez2023high, du2024f
 
 Further analysis using t-SNE visualization revealed important characteristics of the FSQ tokenizer.
 Examining 100 speech samples from each of three speakers in the VoxCeleb1 dataset \cite{nagrani2017voxceleb}
-showed that before quantization, the Encoder$_1$ outputs exhibit distinguishable distributions between different speakers (Figure 4a).
-In contrast, after quantization, these distributions become nearly indistinguishable (Figure 4b),
+showed that before quantization, the Encoder$_1$ outputs exhibit distinguishable distributions between different speakers (Figure \ref{fig:fsq}(a)).
+In contrast, after quantization, these distributions become nearly indistinguishable (Figure \ref{fig:fsq}(b)),
 demonstrating effective removal of speaker-specific information.
-Additionally, Figure 4c confirmed the full utilization of the codebook across different speakers,
+Additionally, Figure \ref{fig:fsq}(c) confirmed the full utilization of the codebook across different speakers,
 a significant improvement over codebook collapse issues observed in earlier VQ-based approaches \cite{wang2023neural, kharitonov2023speak}.
-
-To further evaluate speaker information entanglement, the S3prl toolkit \cite{yang2024large} was employed to perform a speaker identification (SID) task,
-using SenseVoice-large encoder with FSQ as an upstream feature extractor.
-Training was conducted with representations both before and after quantization,
-following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.
-Figure 5 displays the accuracy curves during this training process, clearly showing that the SID layer with quantized tokens fails to converge.
-This inability to learn speaker identification from the tokenized representations provides strong evidence of the tokenizer's
-success in decoupling speaker information from speech content, an essential property for zero-shot synthesis systems where voice characteristics should be controlled independently from speech content, as highlighted in recent work \cite{ju2024naturalspeech3, qin2023openvoice}.

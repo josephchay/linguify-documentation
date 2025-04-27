@@ -1,0 +1,19 @@
+\subsection{Training Accuracy}
+\label{subsec:training-accuracy}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-accuracy}
+	\caption{Convergence curves of SID training using tokens before and after quantization.}
+    \label{fig:training-accuracy}
+\end{figure}
+
+We perform a speaker identification (SID) task, using with FSQ as an upstream feature extractor.
+Training was conducted with representations both before and after quantization,
+following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.
+Figure \ref{fig:training-accuracy} displays the accuracy curves during this training process,
+clearly showing that the SID layer with quantized tokens fails to converge.
+This inability to learn speaker identification from the tokenized representations provides strong evidence of the tokenizer's
+success in decoupling speaker information from speech content, an essential property for zero-shot synthesis
+systems where voice characteristics should be controlled independently from speech content,
+as highlighted in recent work \cite{ju2024naturalspeech3, qin2023openvoice}.

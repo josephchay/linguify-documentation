@@ -1,4 +1,4 @@
-# Individual Dissertation Single Honours (COMP3025 UNMC) (FML1 24-25) Documentation
+# Linguify Documentation - Developing Intelligent Agents
 
 ---
 

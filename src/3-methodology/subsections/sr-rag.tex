@@ -7,3 +7,30 @@
 	\caption{Self-Reflective RAG Architecture of Linguify}
     \label{fig:sr-rag}
 \end{figure}
+
+SR-RAG is our proposed novel enhanced architecture from Figure \ref{fig:conventional-rag} which maintains
+the core query analysis pipeline but introduces a more robust self-reflection mechanism.
+The right portion of the diagram displays a comprehensive workflow that incorporates:
+
+1. \textbf{Multi-stage relevance evaluation}: After document retrieval, a dedicated \enquote{Grade Document}
+component assesses document relevance, creating a more reliable
+filtering mechanism than our previous approach \cite{petroni2020context}.
+
+2. \textbf{Adaptive retry strategy}: When documents are deemed irrelevant,
+the system implements a controlled retry mechanism that transforms the query
+and attempts retrieval again, rather than immediately
+falling back to generation \cite{wang2018r}.
+
+3. \textbf{Dual self-reflection components}: The hallucination detection and
+answer usefulness evaluation components work in tandem to verify response quality,
+addressing the limitations we previously
+encountered with self-reflection \cite{weston2018retrieve}.
+
+4. \textbf{Enhanced HyDE integration}: The improved architecture better
+integrates Hypothetical Document Embeddings within the workflow,
+making it a complementary rather than alternative retrieval strategy \cite{guu2020realm}.
+
+This enhanced architecture significantly improves response quality
+in call center scenarios by combining the strengths of retrieval-based
+approaches with more sophisticated self-correction mechanisms,
+addressing the principal limitations identified in conventional RAG systems.

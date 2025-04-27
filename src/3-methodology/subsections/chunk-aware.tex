@@ -46,7 +46,7 @@ flow to match the vector field $\omega_t$ defined by:
 \end{align}
 
 where $X_0 \sim \mathcal{N}(0, I)$ and $X_1 \sim q(X)$.
-We implement a convolutional Transformer 1D U-Net (Figure \ref{fig:transformer-unet}) learns this ODE with up-sampled tokens $\mu$,
+We implement a convolutional Transformer 1D U-Net (Figure \ref{fig:transformer-unet}) that learns this ODE with up-sampled tokens $\mu$,
 masked Mel spectrogram $\tilde{X}_1$, speaker embedding $v$, and timestep $t$ as conditions:
 
 \begin{equation}

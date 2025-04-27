@@ -1,0 +1,11 @@
+\subsection{Hyperparameter Tuning}
+\label{subsec:hyperparameter-tuning}
+
+Hyperparameter tuning was conducted to optimize model performance and generalization,
+following established best practices in the literature.
+The Adam optimizer was selected for its adaptive learning rate and computational efficiency~\cite{kingma2014adam},
+with an initial learning rate set to $1\times10^{-4}$.
+A batch size of 32 was chosen to balance convergence speed and stability.
+Early stopping~\cite{prechelt1998early} and dropout regularization (rate: 0.2) were employed to prevent overfitting.
+The number of epochs and weight decay ($1\times10^{-5}$) were determined based on validation loss trends.
+Grid search, as recommended for hyperparameter optimization~\cite{bergstra2012random}, was utilized to identify optimal parameter configurations.

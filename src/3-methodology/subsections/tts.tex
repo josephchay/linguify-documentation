@@ -4,13 +4,10 @@
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{3-methodology/figures/pipeline}
-	\caption{Linguify Architecture Pipeline Flow. (a) demonstrates the supervised speech tokenizer,
-        where dashed modules are only used at the training stage.
-        (b) is a unified text-speech language model for streaming and non-streaming synthesis.
-        Dashed lines indicate the autoregressive decoding at the inference stage.
-        (c) illustrates the causal flow matching model conditioning on a speaker embedding $\mathbf{v}$,
-        semantic tokens $\mu$, masked speech features $\tilde{X}$ and intermediate state $X_t$
-        at timestep $t$ on the probabilistic density path.}
+	\caption{Linguify TTS Architecture Pipeline Flow. (a) presents the supervised acoustic tokenizer, where components shown with dashed outlines are exclusively active during model training.
+        (b) details a unified model capable of handling both text and speech inputs, supporting streaming and non-streaming speech synthesis modes. In this diagram, dashed arrows represent the autoregressive decoding operations carried out during inference.
+        (c) depicts the causal flow matching framework, which is conditioned on a speaker representation vector $\mathbf{v}$, semantic token set $\mu$, masked acoustic features $\tilde{X}$, and the intermediate latent variable $X_t$ corresponding to timestep $t$ along the modeled probability trajectory.
+    }
     \label{fig:pipeline}
 \end{figure}
 
@@ -62,11 +59,11 @@ This tokenizer operates at a token rate of 25 Hz, producing 25 speech tokens per
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\columnwidth]{3-methodology/figures/unified-ts-lm}
-	\caption{Linguify Unified Text-Speech Languge Model for Streaming and Non-Streaming Synthesis}
+	\caption{Linguify’s Unified Text-Speech language model architecture is designed to accommodate both real-time (streaming) and batch (non-streaming) synthesis scenarios.}
     \label{fig:unified-ts-lm}
 \end{figure}
 
-In Linguify, the pre-trained textual LLM, LLaMA 3.2B model \cite{touvron2023llama}, serves as the text-speech language
+Our fine-tuned LLaMA 3.2B model \cite{touvron2023llama} serves as the text-speech language
 model to generate speech tokens autoregressively with the input text as a prompt.
 Similar to other language models, the text-speech LM is trained in a next-token-prediction scheme as shown in Figure \ref{fig:pipeline}(b).
 
@@ -79,8 +76,9 @@ that utterance-level vectors often contain not only speaker identity but also la
 paralanguage information, potentially harming prosody naturalness and cross-lingual capability.
 Similarly, while models like FireRedTTS \cite{guo2024fireredtts} and MaskGCT \cite{wang2024maskgct} employ dedicated text encoders,
 Linguify abandons this approach entirely.
-Instead, it leverages the LLaMA 3.2B model's \cite{touvron2023llama} inherent capabilities,
-which proves powerful enough to align text and speech tokens without additional encoding layers, resulting in a more streamlined architecture.
+Instead, our fine-tuned LLaMA 3.2B model's \cite{touvron2023llama} suffices
+to align text and speech tokens without additional encoding layers,
+resulting in a more streamlined architecture.
 
 Our refined architecture enables building a unified model for both streaming and non-streaming synthesis.
 The difference between these modes lies in the sequence construction for the language model:

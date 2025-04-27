@@ -1,17 +1,17 @@
-\subsection{Data Formatting}
-\label{subsec:data-formatting}
+\subsection{Data Preprocessing}
+\label{subsec:data-preprocessing}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\columnwidth]{4-data-preprocessing/figures/data-formatting}
+    \includegraphics[width=0.8\columnwidth]{4-experiment-setups/figures/data-preprocessing}
 	\caption{Data Formatting using Instruction-tuning Process Flow for Speech Synthesis}
-    \label{fig:data-formatting}
+    \label{fig:data-preprocessing}
 \end{figure}
 
-Our data preprocessing pipeline in Figure \ref{fig:data-formatting},
-raw data instances are first decomposed into discrete \enquote{Query} and \enquote{Response} components,
+Our data preprocessing pipeline in Figure \ref{fig:data-preprocessing},
+raw data instances are first decomposed into discrete \enquote{Question} and \enquote{Answer} components,
 enabling a structured transformation of unorganized inputs into agent-ready formats.
 This facilitates targeted conditioning of the model architecture by separately modeling
 input prompts and expected outputs, a strategy shown to enhance alignment and downstream generalization \cite{ouyang2022traininglm}.
-The processed \enquote{Query} and \enquote{Response} pairs are then fed into our RAG model architecture,
+The processed \enquote{Question} and \enquote{Answer} pairs are then fed into our RAG model architecture,
 where an integration mechanism synthesizes them into a representation optimized for task-specific objectives.

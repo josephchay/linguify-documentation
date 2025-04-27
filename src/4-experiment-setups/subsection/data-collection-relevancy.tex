@@ -1,0 +1,16 @@
+\subsection{Data Collection and Content Relevancy}
+\label{subsec:data-collection-and-content-relevancy}
+
+Our system required comprehensive taxation knowledge from Malaysia's tax authority (LHDN) to provide accurate responses.
+Due to the absence of official APIs, we implemented web data extraction techniques to systematically
+acquire taxation information from LHDN's official repository, converting unstructured web content into
+machine-readable formats for our knowledge base.
+
+For training data, we specifically selected finance and medical datasets from
+Hugging Face based on their relevance to our application domains.
+The finance datasets included instruction-tuned models,
+financial news, and community discussions, providing both factual content and conversational patterns.
+Similarly, our medical dataset collection balanced clinical knowledge
+with question-answering formats and conversational examples.
+This diverse collection enabled our model to handle both domain-specific
+knowledge retrieval and natural conversational interactions.

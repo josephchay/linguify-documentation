@@ -4,7 +4,16 @@
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{3-methodology/figures/sr-rag}
-	\caption{Self-Reflective RAG Pipeline Architecture of Linguify}
+	\caption{Self-Reflective (SR)-RAG Pipeline Architecture of Linguify.
+        (a) Query Analysis phase implements preliminary processing and routing logic,
+        where incoming questions undergo prompt preprocessing followed by conditional routing to either
+        retrieve from the vectorstore or employ direct generation fallback.
+        (b) RAG with self-reflection component illustrates the iterative retrieval-evaluation-generation pipeline,
+        featuring document relevance assessment and query transformation mechanisms when initial
+        retrieval yields insufficient context.
+        The bidirectional arrows represent information flow between components,
+        with dashed outlines indicating decision points that determine subsequent processing paths during inference.
+    }
     \label{fig:sr-rag}
 \end{figure}
 

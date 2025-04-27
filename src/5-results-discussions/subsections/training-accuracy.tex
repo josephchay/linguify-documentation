@@ -1,18 +1,90 @@
-\subsection{Training Accuracy}
+\subsection{Training Accuracy Analysis and Reasoning}
 \label{subsec:training-accuracy}
+
+\subsubsection{RAG Relevancy and Faithfulness Performance}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-accuracy}
-	\caption{Convergence curves of SID training using tokens before and after quantization.}
-    \label{fig:training-accuracy}
+    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-accuracy-rag}
+	\caption{Cumulative Performance Metrics for RAG System Training (n=100)}
+    \label{fig:training-accuracy-rag}
 \end{figure}
 
-Training was conducted with representations of
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-rag-difficulty-dist}
+	\caption{Distribution of Question Prompts Difficulty Levels for RAG System Training (n=100)}
+    \label{fig:training-accuracy-tts-difficulty-dist}
+\end{figure}
+
+Our optimized RAG architecture, using Algorithm \ref{alg:rag-training} demonstrated exceptional performance across 100 diverse queries,
+achieving an answer relevancy score of 0.94 and faithfulness score of 0.92.
+As shown in Figure \ref{fig:training-accuracy-rag}, after minimal initial volatility,
+both metrics quickly stabilized, with relevancy consistently outperforming faithfulness by a small margin (1-2\%).
+This robust performance is particularly notable considering the distribution of question
+difficulty illustrated in Figure \ref{fig:training-accuracy-tts-difficulty-dist},
+which shows our evaluation incorporated a balanced mix of complexity levels (1-5) throughout the test set.
+Despite facing numerous challenging queries (difficulty levels 4-5),
+the system maintained stable performance without degradation \cite{lee2019latent}.
+The high faithfulness score in a domain where factual accuracy is critical for customer trust and
+compliance \cite{ghazvininejad2018knowledge} demonstrates our architecture's effectiveness for knowledge-intensive call center
+chatbot service applications.
+
+\begin{algorithm}
+    \caption{Self-Reflective RAG Optimization Algorithm}
+    \begin{algorithmic}
+        \Require User question $q$
+        \Ensure Generated answer $a$
+
+        \State \textbf{Query Analysis Phase:}
+        \State $p \gets \text{PreprocessPrompt}(q)$
+        \If{RouteQuestion($p$) = "Vectorstore"}
+            \State \textbf{RAG + Self-reflection Phase:}
+            \State $documents \gets \text{Retrieve}(p)$
+            \State $retry\_count \gets 0$
+            \State $max\_retries \gets \text{predefined limit}$
+
+            \While{true}
+                \For{each $doc \in documents$}
+                    \State $grade \gets \text{GradeDocument}(doc, p)$
+                    \If{IsRelevant($grade$)}
+                        \State $a \gets \text{Generate}(p, doc)$
+                        \State \Return $a$
+                    \EndIf
+                \EndFor
+
+                \If{$retry\_count \geq max\_retries$}
+                    \State $a \gets \text{Generate}(p)$ \Comment{Fallback to direct generation}
+                    \State \Return $a$
+                \Else
+                    \State $p' \gets \text{TransformQuery}(p)$
+                    \State $documents \gets \text{Retrieve}(p')$
+                    \State $retry\_count \gets retry\_count + 1$
+                \EndIf
+            \EndWhile
+        \Else
+            \State $a \gets \text{Generate}(p)$ \Comment{Direct Generation Fallback}
+            \State \Return $a$
+        \EndIf
+    \end{algorithmic}
+    \label{alg:rag-training}
+\end{algorithm}
+
+\subsubsection{Text-to-Speech SID Performance}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-accuracy-tts}
+	\caption{Convergence curves of SID training using tokens before and after quantization.}
+    \label{fig:training-accuracy-tts}
+\end{figure}
+
+Training was conducted using Algorithm \ref{alg:tts-training} with representations of
 Speaker Identification (SID)\footnote{SID evaluates speaker recognition capabilities, essential for zero-shot synthesis.}
-task both before and after quantization,
+task both before and after quantization, which is essential for zero-shot synthesis in Linguify where
+voice characteristics should be independently controlled from linguistic content itself.
 following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.
-Figure \ref{fig:training-accuracy} displays our accuracy curves results,
+Figure \ref{fig:training-accuracy-tts} displays our accuracy curves results,
 clearly showing that the SID layer with quantized tokens fails to converge (positive outcome).
 This inability to learn speaker identification from the tokenized representations provides strong evidence of the tokenizer's
 success in decoupling speaker information from speech content, essential for zero-shot synthesis
@@ -20,8 +92,8 @@ systems where voice characteristics should be controlled independently from spee
 as highlighted in recent works \cite{ju2024naturalspeech3, qin2023openvoice}.
 
 \begin{algorithm}
-\caption{LinguifyTTS Training Algorithm}
-    \begin{algorithmic}[1]
+\caption{CHASM-TTS Training Algorithm}
+    \begin{algorithmic}
         \Procedure{Train}{model, opt, sched, train\_data, cv\_data}
             \State Initialize $step \gets 0$, $epoch \gets 0$
             \For{$epoch = 0$ \textbf{to} $max\_epochs$}

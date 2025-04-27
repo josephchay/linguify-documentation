@@ -4,9 +4,13 @@
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{3-methodology/figures/pipeline}
-	\caption{Linguify TTS Architecture Pipeline Flow. (a) presents the supervised acoustic tokenizer, where components shown with dashed outlines are exclusively active during model training.
-        (b) details a unified model capable of handling both text and speech inputs, supporting streaming and non-streaming speech synthesis modes. In this diagram, dashed arrows represent the autoregressive decoding operations carried out during inference.
-        (c) depicts the causal flow matching framework, which is conditioned on a speaker representation vector $\mathbf{v}$, semantic token set $\mu$, masked acoustic features $\tilde{X}$, and the intermediate latent variable $X_t$ corresponding to timestep $t$ along the modeled probability trajectory.
+	\caption{CHunk-Aware Streaming Modular TTS (CHASM)-TTS Architecture Pipeline Flow. (a) presents the supervised acoustic tokenizer,
+        where components shown with dashed outlines are exclusively active during model training.
+        (b) details a unified model capable of handling both text and speech inputs, supporting streaming and non-streaming speech synthesis modes.
+        In this diagram, dashed arrows represent the autoregressive decoding operations carried out during inference.
+        (c) depicts the causal flow matching framework, which is conditioned on a speaker representation
+        vector $\mathbf{v}$, semantic token set $\mu$, masked acoustic features $\tilde{X}$, and the intermediate latent variable $X_t$
+        corresponding to timestep $t$ along the modeled probability trajectory.
     }
     \label{fig:pipeline}
 \end{figure}

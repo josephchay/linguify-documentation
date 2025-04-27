@@ -1,7 +1,17 @@
 \subsection{Resources and Reproducibility}
 \label{subsec:resources-reproducibility}
 
-\subsubsection{Code Availability}
+\subsubsection{Model Availability}
+
+Our own trained pretrained models developed in this research are made publicly available as open source resources to facilitate adoption,
+comparison, and extension by the research community.
+All model checkpoints, including various configurations and parameter settings discussed in Section \ref{sec:methodology},
+are accessible via Hugging Face Model Hub at \url{https://huggingface.co/josephchay/Linguify}.
+These models can be directly loaded and utilized through our inference codebook in our codebase (\ref{subsubsec:code-availability}).
+The models are released under the MIT license to encourage both academic research and commercial applications.
+
+\subsubsection{Code Availability}\label{subsubsec:code-availability}
+
 The full implementation of the proposed method, including preprocessing pipelines, model training scripts, and evaluation tools, is made publicly available to ensure transparency, reproducibility, and to foster further research.
 The source code can be accessed at: \url{https://github.com/josephchay/linguify}
 Researchers and practitioners are encouraged to explore, utilize, and extend the codebase according to their requirements.
@@ -9,9 +19,8 @@ Detailed documentation and usage instructions are provided within the repository
 in the code to facilitate understanding and usage.
 
 \subsubsection{Dataset Availability}
+
 To support further studies and benchmarking, the curated dataset utilized in this work has been uploaded to
-Hugging Face Datasets Hub at \url{https://huggingface.co/josephchay/LinguifySpeech/tree/main}.
-It includes comprehensive annotations aligned with the experimental design produced in Section \ref{sec:data-preprocessing}.
+Hugging Face Datasets Hub at \url{https://huggingface.co/josephchay/LinguifyDataset/tree/main}.
+It includes comprehensive annotations aligned with the experimental design produced in Section \ref{subsec:data-preprocessing}.
 The dataset is licensed for research and educational purposes.
-A full description of the data schema, licensing information,
-and downloading instructions are available on the dataset's landing page.

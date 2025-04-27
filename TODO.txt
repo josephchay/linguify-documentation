@@ -12,3 +12,7 @@ Abstract and Introduction
 Results
 - Benchmark comparison
 - Ablation Studies
+
+Future Works
+- Mention to use of Diffusion Models / Transformers
+- Mention to use of Reinforcement Learning

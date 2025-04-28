@@ -4,84 +4,57 @@
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\columnwidth]{3-methodology/figures/pipeline}
-	\caption{CHunk-Aware Streaming Modular (CHASM)-TTS Architecture Pipeline Flow. (a) presents the supervised acoustic tokenizer,
-        where components shown with dashed outlines are exclusively active during model training.
-        (b) details a unified model capable of handling both text and speech inputs, supporting streaming and non-streaming speech synthesis modes.
-        In this diagram, dashed arrows represent the autoregressive decoding operations carried out during inference.
-        (c) depicts the causal flow matching framework, which is conditioned on a speaker representation
-        vector $\mathbf{v}$, semantic token set $\mu$, masked acoustic features $\tilde{X}$, and the intermediate latent variable $X_t$
-        corresponding to timestep $t$ along the modeled probability trajectory.
-    }
+	\caption{CHunk-Aware Streaming Modular (CHASM)-TTS Architecture Pipeline.
+        (a) supervised acoustic tokenizer, with dashed components active only during training;
+        (b) unified model handling both text and speech inputs in streaming and non-streaming modes,
+        with dashed arrows indicating autoregressive decoding during inference;
+        (c) causal flow matching framework conditioned on speaker representation $\mathbf{v}$,
+        semantic tokens $\mu$, masked acoustic features $\tilde{X}$, and intermediate latent variable $X_t$.}
     \label{fig:pipeline}
 \end{figure}
 
-Our TTS architecture is pipelined by separating semantic and acoustic information in speech signals and modeling them independently.
-The speech generation process is defined as a progressive semantic decoding procedure where conditional information is incorporated gradually.
-Figure \ref{fig:pipeline} provides an overview of the complete architecture wherewith we trained from scratch.
+Our TTS architecture separates semantic and acoustic information in speech signals, defining generation as a progressive semantic decoding procedure with gradual incorporation of conditional information. Figure \ref{fig:pipeline} shows the complete architecture trained from scratch.
 
 \subsubsection{Text Autoencoder Tokenizer}
 
-Linguify uses raw text as input, which is tokenized using a BPE-based text tokenizer.
-This approach eliminates the need for a frontend model that obtains phonemes via grapheme-to-phoneme (G2P) transformation,
-simplifying the data preprocessing workflow.
-The model learns pronunciation of words within various contexts in an end-to-end manner.
-Unlike tokenizers commonly used in textual LLMs, Linguify masks out one-to-many tokens to prevent pronunciations
-from becoming excessively long and to reduce corner cases caused by data sparsity.
+Linguify processes raw text through a BPE-based tokenizer, eliminating the need for phoneme-based frontend models and simplifying preprocessing. The model learns contextual pronunciation end-to-end, with one-to-many tokens masked to prevent excessive pronunciations and reduce data sparsity issues.
 
 \subsubsection{Supervised Semantic Speech Tokenizer}
 
-As shown in Figure \ref{fig:pipeline}(a), the system incorporates finite scalar quantization (FSQ)
-into the encoder of a SenseVoice-Large ASR model.
-During training, input speech $X$ passes through Encoder$_1$ to obtain intermediate representations.
-Encoder$_1$ consists of six Transformer blocks with rotary positional embedding \cite{su2024roformer}.
-The intermediate representations are fed into the FSQ module for quantization, and the quantized representations
-are passed through the remaining modules of SenseVoice-Large, including Encoder$_2$ and ASR Decoder,
-to predict the posterior probabilities of corresponding text tokens.
+As shown in Figure \ref{fig:pipeline}(a), the system incorporates finite scalar quantization (FSQ) into a SenseVoice-Large ASR encoder. Input speech $X$ passes through Encoder$_1$ (six Transformer blocks with rotary positional embedding) to obtain intermediate representations, which are quantized by the FSQ module before passing through Encoder$_2$ and the ASR Decoder.
 
-In the FSQ module, the intermediate representations $H$ are first projected into a $D$-dimensional low-rank space,
-and the values of each dimension are quantized into $[-K, K]$ with the bounded round operation ROUND.
-The quantized low-rank representations $\bar{H}$ are then projected back into the original dimension $\hat{H}$ for the following modules:
+The FSQ module projects intermediate representations $H$ into a $D$-dimensional low-rank space, quantizes values into $[-K, K]$ range using bounded round operation, then projects back to the original dimension:
 
 \begin{align}
     \bar{H} &= \text{ROUND}(\text{Proj}_{\text{down}}(H)) \\
     \hat{H} &= \text{Proj}_{\text{up}}(\bar{H})
 \end{align}
 
-During training, straight-through estimation is used to approximate the gradients of the FSQ module and Encoder$_1$.
-The speech token $\mu_i$ is obtained by calculating the index of quantized low-rank representation $\bar{h}_i$ in the $(2K + 1)$-ary system:
+Speech token $\mu_i$ is obtained by calculating the index in a $(2K + 1)$-ary system:
 
 \begin{equation}
     \mu_i = \sum_{j=0}^{D-1} \bar{h}_{i,j} \cdot (2K + 1)^j
 \end{equation}
 
-The Encoder$_1$, low-rank projector of the FSQ module, bounded round operation,
-and index calculation together form the speech tokenizer for Linguify.
-This tokenizer operates at a token rate of 25 Hz, producing 25 speech tokens per second.
+This tokenizer operates at 25 Hz, producing 25 speech tokens per second.
 
 \subsubsection{Unified Text-Speech Language Model}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\columnwidth]{3-methodology/figures/unified-ts-lm}
-	\caption{Linguify’s Unified Text-Speech language model architecture is designed to accommodate both real-time (streaming) and batch (non-streaming) synthesis scenarios.}
+	\caption{Linguify's Unified Text-Speech language model architecture supporting both real-time (streaming) and batch (non-streaming) synthesis.}
     \label{fig:unified-ts-lm}
 \end{figure}
 
-Our fine-tuned LLaMA 3.2B model \cite{touvron2023llama} serves as the text-speech language
-model to generate speech tokens autoregressively with the input text as a prompt.
-Similar to other language models, the text-speech LM is trained in a next-token-prediction scheme as shown in Figure \ref{fig:pipeline}(b).
+Our fine-tuned LLaMA 3.2B model generates speech tokens autoregressively with input text as a prompt, following a next-token-prediction scheme (Figure \ref{fig:pipeline}(b)).
 
-Our refined architecture enables building a unified model for both streaming and non-streaming synthesis.
-The difference between these modes lies in the sequence construction for the language model:
+Our architecture unifies streaming and non-streaming synthesis through different sequence construction approaches:
 
 \begin{itemize}
-    \item \textbf{Non-Streaming mode:} Concatenates $S$ token, all text tokens, $T$ token, all speech tokens, and $E$ token sequentially.
-    Losses from ignore tokens are excluded from cross-entropy minimization.
+    \item \textbf{Non-Streaming mode:} Concatenates $S$ token, all text tokens, $T$ token, all speech tokens, and $E$ token sequentially, excluding losses from ignore tokens.
 
-    \item \textbf{Streaming mode:} Mixes text and speech tokens in $N$:$M$ ratio.
-    The model predicts filling tokens for upcoming text, and after text exhaustion, appends $T$ token followed by remaining speech tokens.
+    \item \textbf{Streaming mode:} Mixes text and speech tokens in $N$:$M$ ratio (5:15 in experiments), predicting filling tokens for upcoming text, then appending $T$ token and remaining speech tokens after text exhaustion.
 \end{itemize}
 
-By training the text-speech LM on both sequence types simultaneously,
-the system can perform streaming and non-streaming speech generation within a single unified model.
-In experiments, $N$ and $M$ are set to 5 and 15, respectively.
+Training on both sequence types enables a single model to handle both streaming and non-streaming generation.

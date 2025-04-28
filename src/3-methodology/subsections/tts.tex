@@ -49,7 +49,7 @@ This tokenizer operates at 25 Hz, producing 25 speech tokens per second.
 
 Our fine-tuned LLaMA 3.2B model generates speech tokens autoregressively with input text as a prompt, following a next-token-prediction scheme (Figure \ref{fig:pipeline}(b)).
 
-Our architecture unifies streaming and non-streaming synthesis through different sequence construction approaches:
+Our architecture (Figure \ref{fig:unified-ts-lm}) unifies streaming and non-streaming synthesis through different sequence construction approaches:
 
 \begin{itemize}
     \item \textbf{Non-Streaming mode:} Concatenates $S$ token, all text tokens, $T$ token, all speech tokens, and $E$ token sequentially, excluding losses from ignore tokens.

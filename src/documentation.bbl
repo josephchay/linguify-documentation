@@ -374,12 +374,6 @@ J.~Bergstra and Y.~Bengio, ``Random search for hyper-parameter optimization,''
   in \emph{Journal of Machine Learning Research}, vol.~13, no. Feb, 2012, pp.
   281--305.
 
-\bibitem{lee2019latent}
-K.~Lee, M.-W. Chang, and K.~Toutanova, ``Latent retrieval for weakly supervised
-  open domain question answering,'' in \emph{Proceedings of the 57th Annual
-  Meeting of the Association for Computational Linguistics}, 2019, pp.
-  6086--6096.
-
 \bibitem{chen2023enhanced}
 Y.~Chen, S.~Zheng, H.~Wang, L.~Cheng, Q.~Chen, and J.~Qi, ``An enhanced res2net
   with local and global feature fusion for speaker verification,''

@@ -10,22 +10,10 @@
     \label{fig:training-accuracy-rag}
 \end{figure}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-rag-difficulty-dist}
-	\caption{Distribution of Question Prompts Difficulty Levels for RAG System Training (n=100)}
-    \label{fig:training-accuracy-tts-difficulty-dist}
-\end{figure}
-
 Our optimized RAG architecture, using Algorithm \ref{alg:rag-training} demonstrated exceptional performance across 100 diverse queries,
 achieving an answer relevancy score of 0.94 and faithfulness score of 0.92.
 As shown in Figure \ref{fig:training-accuracy-rag}, after minimal initial volatility,
 both metrics quickly stabilized, with relevancy consistently outperforming faithfulness by a small margin (1-2\%).
-This robust performance is particularly notable considering the distribution of question
-difficulty illustrated in Figure \ref{fig:training-accuracy-tts-difficulty-dist},
-which shows our evaluation incorporated a balanced mix of complexity levels (1-5) throughout the test set.
-Despite facing numerous challenging queries (difficulty levels 4-5),
-the system maintained stable performance without degradation with importance signified in \cite{lee2019latent}.
 The high faithfulness score in a domain where factual accuracy is critical for customer trust and
 compliance \cite{ghazvininejad2018knowledge} demonstrates our architecture's effectiveness for knowledge-intensive call center
 chatbot service applications.
@@ -80,7 +68,7 @@ chatbot service applications.
 \end{figure}
 
 Training was conducted using Algorithm \ref{alg:tts-training} with representations of
-Speaker Identification (SID)\footnote{SID evaluates speaker recognition capabilities, essential for zero-shot synthesis for Linguify as a whole.}
+Speaker Identification (SID)\footnote{SID evaluates recognition capabilities, essential for zero-shot synthesis.}
 task both before and after quantization, which is essential for zero-shot synthesis in Linguify where
 voice characteristics should be independently controlled from linguistic content itself.
 following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.

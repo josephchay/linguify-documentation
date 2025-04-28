@@ -40,21 +40,21 @@ This tokenizer operates at 25 Hz, producing 25 speech tokens per second.
 
 \subsubsection{Unified Text-Speech Language Model}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\columnwidth]{3-methodology/figures/unified-ts-lm}
-	\caption{Linguify's Unified Text-Speech language model architecture supporting both real-time (streaming) and batch (non-streaming) synthesis.}
-    \label{fig:unified-ts-lm}
-\end{figure}
-
-Our fine-tuned LLaMA 3.2B model generates speech tokens autoregressively with input text as a prompt, following a next-token-prediction scheme (Figure \ref{fig:pipeline}(b)).
-
-Our architecture (Figure \ref{fig:unified-ts-lm}) unifies streaming and non-streaming synthesis through different sequence construction approaches:
-
-\begin{itemize}
-    \item \textbf{Non-Streaming mode:} Concatenates $S$ token, all text tokens, $T$ token, all speech tokens, and $E$ token sequentially, excluding losses from ignore tokens.
-
-    \item \textbf{Streaming mode:} Mixes text and speech tokens in $N$:$M$ ratio (5:15 in experiments), predicting filling tokens for upcoming text, then appending $T$ token and remaining speech tokens after text exhaustion.
-\end{itemize}
-
-Training on both sequence types enables a single model to handle both streaming and non-streaming generation.
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=0.9\columnwidth]{3-methodology/figures/unified-ts-lm}
+%	\caption{Linguify's Unified Text-Speech language model architecture supporting both real-time (streaming) and batch (non-streaming) synthesis.}
+%    \label{fig:unified-ts-lm}
+%\end{figure}
+%
+%Our fine-tuned LLaMA 3.2B model generates speech tokens autoregressively with input text as a prompt, following a next-token-prediction scheme (Figure \ref{fig:pipeline}(b)).
+%
+%Our architecture (Figure \ref{fig:unified-ts-lm}) unifies streaming and non-streaming synthesis through different sequence construction approaches:
+%
+%\begin{itemize}
+%    \item \textbf{Non-Streaming mode:} Concatenates $S$ token, all text tokens, $T$ token, all speech tokens, and $E$ token sequentially, excluding losses from ignore tokens.
+%
+%    \item \textbf{Streaming mode:} Mixes text and speech tokens in $N$:$M$ ratio (5:15 in experiments), predicting filling tokens for upcoming text, then appending $T$ token and remaining speech tokens after text exhaustion.
+%\end{itemize}
+%
+%Training on both sequence types enables a single model to handle both streaming and non-streaming generation.

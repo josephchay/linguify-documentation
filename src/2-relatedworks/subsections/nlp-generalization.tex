@@ -1,6 +1,8 @@
-\subsection{General-Purpose NLP Architectures}
-\label{subsec:general-purpose-nlp-architectures}
+\subsection{Adaptable NLP Architectures}
+\label{subsec:nlp-generalization}
 
-General-purpose architectures for NLP tasks have demonstrated impressive results without using retrieval components, establishing baseline capabilities for modern call center AI. Fine-tuned pre-trained language models have achieved strong performance on various classification tasks following approaches pioneered by Devlin et al. \cite{devlin2019bert}, enabling better intent recognition and query categorization in customer service contexts. GPT-2 \cite{radford2019language} showed that a single left-to-right pre-trained language model could perform well on both discriminative and generative tasks, providing a foundation for systems that both understand and generate customer service responses.
+General-purpose architectures for NLP tasks have demonstrated impressive results without using retrieval components,
+establishing baseline capabilities for modern call center AI.
+Fine-tuned pre-trained language models have achieved strong performance on various classification tasks following approaches pioneered by Devlin et al. \cite{devlin2019bert}, enabling better intent recognition and query categorization in customer service contexts. GPT-2 \cite{radford2019language} showed that a single left-to-right pre-trained language model could perform well on both discriminative and generative tasks, providing a foundation for systems that both understand and generate customer service responses.
 
 Building on this foundation, encoder-decoder models like BART \cite{lewis2019bart} and T5 \cite{raffel2019exploring, roberts2020much} leveraged bidirectional attention to further improve performance across diverse tasks. Roberts et al. \cite{roberts2020much} demonstrated that these models store significant factual knowledge in their parameters, though they lack mechanisms to access, update, or interpret that knowledge-a limitation in call center environments where information frequently changes.

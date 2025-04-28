@@ -12,9 +12,13 @@ We initially proposed an improved Retrieval-Augmented Generation (RAG) workflow 
 The system featured a query routing component to direct questions to domain-specific knowledge sources \cite{karpukhin2020dense},
 and a document filtering mechanism to eliminate irrelevant content \cite{perez2019finding}.
 
-The architecture originally included self-reflective components for hallucination detection and answer quality assessment,
+This architecture included self-reflective components for hallucination detection and answer quality assessment,
 inspired by recent work on model self-evaluation \cite{wang2018evidence}.
-We also experimented with Hypothetical Document Embeddings (HyDE) as an alternative retrieval strategy \cite{guu2020realm}.
+We also experimented with Hypothetical Document Embeddings (HyDE) as an alternative retrieval strategy \cite{guu2020realm}:
+
+1. \textbf{Dual self-reflection components}: We employ both hallucination detection $H(a,\{d_i\}) \rightarrow [0,1]$ and answer usefulness evaluation $U(a,q) \rightarrow [0,1]$ where $a$ is the generated answer, enabling iterative refinement when $H(a,\{d_i\}) > \tau_h$ or $U(a,q) < \tau_u$ \cite{weston2018retrieve}.
+
+2. \textbf{Enhanced HyDE integration}: We generate a hypothetical document $h = M(q)$ based on the query, and incorporate it in the retrieval process with $R(E(h),D)$ where $E(·)$ is the embedding function \cite{guu2020realm}.
 
 However, further implementation revealed significant limitations:
 \begin{itemize}

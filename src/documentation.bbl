@@ -58,15 +58,10 @@ Z.~Ju, Y.~Wang, K.~Shen, X.~Tan, D.~Xin, D.~Yang, E.~Liu, Y.~Leng, K.~Song,
   S.~Tang \emph{et~al.}, ``Naturalspeech 3: Zero-shot speech synthesis with
   factorized codec and diffusion models,'' \emph{ICML}, 2024.
 
-\bibitem{zhang2023speechgpt}
-D.~Zhang, S.~Li, X.~Zhang, J.~Zhan, P.~Wang, Y.~Zhou, and X.~Qiu, ``Speechgpt:
-  Empowering large language models with intrinsic cross-modal conversational
-  abilities,'' \emph{EMNLP (Findings)}, pp. 15\,757--15\,773, 2023.
-
-\bibitem{dang2024livespeech}
-T.~Dang, D.~Aponte, D.~Tran, and K.~Koishida, ``Livespeech: Low-latency
-  zero-shot text-to-speech via autoregressive modeling of audio discrete
-  codes,'' 09 2024, pp. 3395--3399.
+\bibitem{petroni2020context}
+F.~Petroni, P.~Lewis, A.~Piktus, T.~Rockt{\"a}schel, Y.~Wu, A.~H. Miller, and
+  S.~Riedel, ``How context affects language models' factual predictions,'' in
+  \emph{Automated Knowledge Base Construction}, 2020.
 
 \bibitem{chen2017reading}
 D.~Chen, A.~Fisch, J.~Weston, and A.~Bordes, ``Reading {W}ikipedia to answer
@@ -81,17 +76,22 @@ T.~Kwiatkowski, J.~Palomaki, O.~Redfield, M.~Collins, A.~Parikh, C.~Alberti,
   of the Association for Computational Linguistics}, vol.~7, pp. 453--466,
   2019.
 
+\bibitem{zhang2023speechgpt}
+D.~Zhang, S.~Li, X.~Zhang, J.~Zhan, P.~Wang, Y.~Zhou, and X.~Qiu, ``Speechgpt:
+  Empowering large language models with intrinsic cross-modal conversational
+  abilities,'' \emph{EMNLP (Findings)}, pp. 15\,757--15\,773, 2023.
+
+\bibitem{dang2024livespeech}
+T.~Dang, D.~Aponte, D.~Tran, and K.~Koishida, ``Livespeech: Low-latency
+  zero-shot text-to-speech via autoregressive modeling of audio discrete
+  codes,'' 09 2024, pp. 3395--3399.
+
 \bibitem{thorne2018fever}
 J.~Thorne, A.~Vlachos, C.~Christodoulopoulos, and A.~Mittal, ``{FEVER}: a
   large-scale dataset for fact extraction and verification,'' in
   \emph{Proceedings of the 2018 Conference of the North {A}merican Chapter of
   the Association for Computational Linguistics: Human Language Technologies,
   Volume 1 (Long Papers)}, 2018, pp. 809--819.
-
-\bibitem{petroni2020context}
-F.~Petroni, P.~Lewis, A.~Piktus, T.~Rockt{\"a}schel, Y.~Wu, A.~H. Miller, and
-  S.~Riedel, ``How context affects language models' factual predictions,'' in
-  \emph{Automated Knowledge Base Construction}, 2020.
 
 \bibitem{fan2019eli5}
 A.~Fan, Y.~Jernite, E.~Perez, D.~Grangier, J.~Weston, and M.~Auli, ``{ELI5}:

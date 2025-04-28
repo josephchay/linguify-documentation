@@ -1,7 +1,18 @@
 \subsection{Limitations of State-of-the-Arts}
 \label{subsec:limitations-of-state-of-the-arts}
 
-Despite their quality, existing TTS models predominantly operate in non-streaming (offline) mode,
+\subsubsection{Language Models}
+
+Current parametric language models store knowledge implicitly in their parameters but struggle with
+precise knowledge manipulation and provenance \cite{petroni2020context}.
+This causes factual inconsistency and weak sentimental comprehension for real-world applications.
+While knowledge-intensive NLP tasks have seen improvements through task-specific
+retrieval integration \cite{chen2017reading, kwiatkowski2019natural}, existing systems fail to
+effectively balance parametric and non-parametric components for dynamic user contexts.
+
+\subsubsection{Speech Generation}
+
+Existing TTS models predominantly operate in non-streaming (offline) mode,
 requiring complete text input before synthesis begins \cite{zhang2023speechgpt}.
 This causes high latency in interactive applications.
 While streaming has been explored for language model-based TTS \cite{dang2024livespeech},

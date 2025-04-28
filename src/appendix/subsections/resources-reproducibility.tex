@@ -2,34 +2,10 @@
 \label{subsec:resources-reproducibility}
 
 \subsubsection{Model Availability}
-
-Our own trained pretrained models developed in this research are made publicly available as open source resources to facilitate adoption,
-comparison, and extension by the research community.
-All model checkpoints, including various configurations and parameter settings discussed in Section \ref{sec:methodology},
-are accessible via Hugging Face Model Hub at \url{https://huggingface.co/josephchay/Linguify}.
-These models can be directly loaded and utilized through our inference codebook in our codebase (\ref{subsubsec:code-availability}).
-The models are released under the MIT license to encourage both academic research and commercial applications.
+Pretrained models are available as open source resources at \url{https://huggingface.co/josephchay/Linguify} under MIT license, with configurations as discussed in Section \ref{sec:methodology}.
 
 \subsubsection{Code Availability}\label{subsubsec:code-availability}
-
-The full implementation of the proposed method, including preprocessing pipelines, model training scripts, and evaluation tools,
-is made publicly available to ensure transparency, reproducibility, and to foster further research.
-The source code can be accessed at: \url{https://github.com/josephchay/linguify}.
-Researchers and practitioners are encouraged to explore, utilize, and extend the codebase according to their requirements.
-Detailed documentation and usage instructions are provided within the repository via a README file accompanied by necessary yet thorough
-comments in the code to facilitate understanding and usage.
-
-Our repository maintains a comprehensive CHANGELOG.md that documents all significant modifications,
-feature additions, and bug fixes throughout the development lifecycle.
-Stringent development process was adopted by adhering to the Conventional Commits specification
-(Conventional Commits 1.0.0)\footnote{Documented at \url{https://www.conventionalcommits.org/en/v1.0.0/} and available under the MIT license.},
-ensuring that all 67 commits contain structured, descriptive messages that clearly communicate the intent and scope of each change.
-Additionally, the repository demonstrates rigorous software engineering practices through the implementation of a Git Flow branching strategy,
-with feature branches, release branches, and proper merge protocols that maintain code quality and stability throughout the development process.
+Full implementation is available at \url{https://github.com/josephchay/linguify} with documentation and comprehensive CHANGELOG.md. Development follows Conventional Commits specification\footnote{Documented at \url{https://www.conventionalcommits.org/en/v1.0.0/} and available under the MIT license.} and Git Flow branching strategy.
 
 \subsubsection{Dataset Availability}
-
-To support further studies and benchmarking, the curated dataset utilized in this work has been uploaded to
-Hugging Face Datasets Hub at \url{https://huggingface.co/josephchay/LinguifyDataset/tree/main}.
-It includes comprehensive annotations aligned with the experimental design produced in Section \ref{subsec:data-preprocessing}.
-The dataset is licensed for research and educational purposes.
+The curated dataset with comprehensive annotations is available at \url{https://huggingface.co/josephchay/LinguifyDataset}, licensed for research and educational purposes.

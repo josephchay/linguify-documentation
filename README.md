@@ -63,3 +63,8 @@ If you only want to match extensions with numeric suffixes (like `.mtc1`, not `.
 cd src
 rm -f _.aux _.blg _.log _.out _.toc _.lof _.lot _.mtc[0-9]_ _.mlt[0-9]_ _.mlf[0-9]_
 ```
+
+### PDF Bugs
+
+Sometimes even after compiling the PDF, you may find that the PDF is not generated correctly. 
+Try deleting the pdf file and its `synctex.gz` file, and then recompile the document.

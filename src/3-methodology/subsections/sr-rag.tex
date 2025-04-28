@@ -24,7 +24,7 @@ Our SR-RAG framework optimizes the generation process through:
 
 1. \textbf{Multi-stage relevance evaluation}: We implement a document relevance function $G_r(d_i, q) \rightarrow [0,1]$ that scores each retrieved document's relevance to the query, filtering out irrelevant content when $G_r(d_i, q) < \tau_r$ where $\tau_r$ is a relevance threshold \cite{petroni2020context}.
 
-2. \textbf{Adaptive retry strategy}: When insufficient relevant documents are retrieved, we apply query transformation $T(q) \rightarrow q'$ and perform subsequent retrieval $R(q',D)$ rather than defaulting to non-augmented generation \cite{wang2018r}.
+2. \textbf{Adaptive retry strategy}: When insufficient relevant documents are retrieved, we apply query transformation $T(q) \rightarrow q'$, addressing user frustration by enabling emotionally charged interactions, and perform subsequent retrieval $R(q',D)$ rather than defaulting to non-augmented generation \cite{wang2018r}.
 
 Given computational constraints, we implemented SR-RAG using LLaMA 3.2B,
 though larger models would theoretically yield superior performance for knowledge-intensive tasks.

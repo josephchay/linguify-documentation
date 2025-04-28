@@ -1,2 +1,52 @@
 \subsection{Web Crawling}
 \label{subsec:web-crawling}
+
+We develop a miniature web crawling mechanism system to systematically collect, preprocess, and
+transform unstructured web information into machine-readable formats for AI consumption.
+It operates through a controlled crawling mechanism that navigates domain-specific websites,
+extracting meaningful content while filtering out navigational elements and presentation code.
+
+\begin{algorithm}
+\caption{Web Content Extraction Algorithm}
+\begin{algorithmic}[1]
+\Procedure{ExtractWebContent}{$rootURL$, $domainFilter$, $pathFilter$}
+    \State Initialize $headers$, $visitedURLs \gets \emptyset$, $toVisit \gets [rootURL]$
+
+    \While{$toVisit$ is not empty}
+        \State $currentURL \gets$ pop from $toVisit$
+        \If{$currentURL \in visitedURLs$} \textbf{continue} \EndIf
+
+        \State Add $currentURL$ to $visitedURLs$
+        \State $content, links \gets \text{FetchAndParse}(currentURL, headers)$
+        \If{$content$ is not null} \State Store $content$ for $currentURL$ \EndIf
+
+        \For{each $link$ in $links$}
+            \If{$link \notin visitedURLs$ \textbf{and} matches filters}
+                \State Add $link$ to $toVisit$
+            \EndIf
+        \EndFor
+    \EndWhile
+
+    \State SaveToFile(collected content)
+    \State \Return extracted data
+\EndProcedure
+
+\Function{FetchAndParse}{$url$, $headers$}
+    \State Request page with delay (rate limiting)
+    \State Parse HTML and select content containers
+
+    \For{each content div}
+        \State Remove non-content elements (scripts, nav, etc.)
+        \State Extract text from paragraphs, headings, lists
+        \State Convert tables to markdown format
+        \State Add unique content to results
+    \EndFor
+
+    \State Extract and normalize all links
+    \State \Return content and links
+\EndFunction
+\end{algorithmic}\label{alg:web-crawl}
+\end{algorithm}
+
+Our pipeline in Algorithm \ref{alg:web-crawl} includes text normalization, structured table conversion to
+markdown format, content deduplication, and organized hierarchical storage for our SR-RAG architecture.

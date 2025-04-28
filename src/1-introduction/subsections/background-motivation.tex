@@ -1,6 +1,16 @@
 \subsection{Background and Motivation}
 \label{subsec:background-and-motivation}
 
+The integration of AI in customer service operations has accelerated rapidly,
+with the global conversational AI market projected to grow from $6.8 billion in 2021 to $18.4 billion by 2026 \cite{wang2022voice}.
+Current implementations begiiningly retained significant proof-of-concept-to-production gap,
+as AI may perform well on test data but fail to meet expectations in real-world settings with
+high variability in customer interactions \cite{brynjolfsson2017business}.
+
+Knowledge-intensive NLP tasks present additional challenges in sectors like finance and healthcare, where factual accuracy and contextual understanding are crucial.
+Traditional parametric language models store knowledge implicitly in their parameters but struggle with precise knowledge manipulation and provenance \cite{lewis2020retrieval}.
+Retrieval-augmented generation (RAG) models address these limitations by combining parameterized knowledge with non-parametric memory through differential access mechanisms, allowing models to expand and revise their knowledge base while providing more transparent and interpretable outputs \cite{lewis2020retrieval}.
+
 Neural text-to-speech (TTS) has evolved from basic models to zero-shot systems capable of imitating any speaker's voice \cite{wang2023neural}.
 Current approaches include codec language models \cite{defossez2023high}, feature diffusion models \cite{ho2020denoising},
 and hybrid systems \cite{ju2024naturalspeech3}.

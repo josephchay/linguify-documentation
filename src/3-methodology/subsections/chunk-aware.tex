@@ -33,11 +33,7 @@ The mask selection directly affects how much future context each frame can acces
     \label{fig:transformer-unet}
 \end{figure}
 
-We employ Mel spectrograms (50 Hz frame rate, 24000 Hz sampling rate) as acoustic features.
-Speech tokens are up-sampled by a factor of two to match the Mel frame rate, with a look-ahead
-convolution layer (pad size $P$, kernel size $P + 1$) providing future context for causal modules.
-
-A conditional flow matching (CFM) model generates the Mel spectrogram using optimal-transport (OT)
+Linguify's conditional flow matching (CFM) model generates the Mel spectrogram using optimal-transport (OT)
 flow to match the vector field $\omega_t$ defined by:
 
 \begin{align}

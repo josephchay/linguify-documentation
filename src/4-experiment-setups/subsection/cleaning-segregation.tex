@@ -12,18 +12,8 @@ Figure \ref{fig:data-cleaning-segregation} illustrates our automated pipeline fo
 through conditioning signals at specific timesteps ($T_{start}$, $T_1$, $T_2$, $T_3$),
 synchronized with the phonetic sequence:
 
-1. \textbf{Text Input Stream}: Multiple text inputs ($T_1$, $T_2$, $T_3$) are processed through a G2P converter,
-which transforms textual input into phonetic representations (Phone1, Phone2, Phone3).
-This approach aligns with methodologies from recent neural TTS systems \cite{wang2023neural, kharitonov2023speak},
-enabling accurate phonetic mapping essential for proper pronunciation.
+\textbf{Text Input Stream} Multiple text inputs ($T_1$, $T_2$, $T_3$) undergo G2P conversion to phonetic representations (Phone1, Phone2, Phone3), aligning with neural TTS methodologies \cite{wang2023neural, kharitonov2023speak} to ensure accurate pronunciation mapping.
 
-2. \textbf{Voice Styling Stream}: Reference speech undergoes voice styling analysis before passing through an encoder (Enc), which extracts speech embeddings.
-These embeddings are combined with timestep information through an addition operation,
-forming a comprehensive representation of temporal voice characteristics.
-This design choice is comparable to speaker conditioning approaches in \cite{ju2024naturalspeech3, qin2023openvoice},
-but extends them with explicit temporal conditioning.
+\textbf{Voice Styling Stream} Reference speech is encoded through Enc to extract embeddings, which combine with timestep information via addition for temporal voice representation-extending speaker conditioning approaches \cite{ju2024naturalspeech3, qin2023openvoice} with explicit temporal conditioning.
 
-3. \textbf{Waveform Stream}: Raw waveform data is processed through a Variational Autoencoder (VAE),
-which compresses acoustic information into a latent space representation.
-This approach shares conceptual similarities with neural codec models \cite{defossez2023high, zeghidour2022soundstream}
-but is specifically optimized for integration with the multi-input framework.
+\textbf{Waveform Stream} Raw audio is compressed through a VAE into latent representations, sharing conceptual foundations with neural codec models \cite{defossez2023high, zeghidour2022soundstream} while optimizing for the multi-input architecture.

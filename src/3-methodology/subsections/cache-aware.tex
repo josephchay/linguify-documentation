@@ -1,15 +1,15 @@
-\subsection{Chunk-aware Flow Matching and Interruption}
-\label{subsec:chunk-aware-flow-matching}
+\subsection{Cache-aware Flow Matching and Interruption}
+\label{subsec:cache-aware-flow-matching}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\columnwidth]{3-methodology/figures/chunk-aware}
-	\caption{Chunk-Aware Flow Matching Model}
-    \label{fig:chunk-aware}
+    \includegraphics[width=\columnwidth]{3-methodology/figures/cache-aware}
+	\caption{Cache-Aware Flow Matching Model}
+    \label{fig:cache-aware}
 \end{figure}
 
 To enable streaming synthesis, which allows real-time, interruptable speech generation as text is being received,
-four specialized attention mask types are strategically implemented in the model architecture (Figure \ref{fig:chunk-aware}).
+four specialized attention mask types are strategically implemented in the model architecture (Figure \ref{fig:cache-aware}).
 They control the information flow within the attention mechanisms of the Transformer-based components,
 creating different trade-offs between interruptable and synthesis quality.
 The mask selection directly affects how much future context each frame can access during generation:
@@ -17,6 +17,6 @@ The mask selection directly affects how much future context each frame can acces
 \begin{itemize}
     \item \textbf{Non-causal Mask}: Attends to all frames for offline mode
     \item \textbf{Full-causal Mask}: Attends only to past frames for lowest latency
-    \item \textbf{Chunk-M Mask}: Attends to past and $M$ future frames
-    \item \textbf{Chunk-2M Mask}: Extends context for better quality at higher latency
+    \item \textbf{Cache-M Mask}: Attends to past and $M$ future frames
+    \item \textbf{Cache-2M Mask}: Extends context for better quality at higher latency
 \end{itemize}

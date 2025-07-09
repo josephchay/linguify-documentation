@@ -62,8 +62,8 @@ chatbot service applications.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-accuracy-tts}
-	\caption{Convergence curves of SID training using tokens before and after quantization.}
+    \includegraphics[width=\columnwidth]{5-results-discussions/figures/training-acc-tts}
+	\caption{Convergence curves of SID accuracy.}
     \label{fig:training-accuracy-tts}
 \end{figure}
 
@@ -72,12 +72,18 @@ Speaker Identification (SID)\footnote{SID evaluates recognition capabilities, es
 task both before and after quantization, which is essential for zero-shot synthesis in Linguify where
 voice characteristics should be independently controlled from linguistic content itself.
 following methodologies similar to those in speaker verification research \cite{chen2023enhanced}.
-Figure \ref{fig:training-accuracy-tts} displays our accuracy curves results,
-clearly showing that the SID layer with quantized tokens fails to converge (positive outcome).
-This inability to learn speaker identification from the tokenized representations provides strong evidence of the tokenizer's
-success in decoupling speaker information from speech content, essential for zero-shot synthesis
-systems where voice characteristics should be controlled independently from speech content,
-as highlighted in recent works \cite{ju2024naturalspeech3, qin2023openvoice}.
+Figure \ref{fig:training-curve} illustrates the training dynamics of our model, demonstrating a clear divergence between training and validation accuracy curves that 
+indicates successful overfitting behavior (positive outcome for our analysis). The substantial gap between the training 
+accuracy (approaching 100\%) and validation accuracy (plateauing around 70-75\%) provides compelling evidence 
+that the model is effectively memorizing speaker-specific patterns rather than learning 
+generalizable acoustic features.
+
+% Figure \ref{fig:training-accuracy-tts} displays our accuracy curves results,
+% clearly showing that the SID layer with quantized tokens fails to converge (positive outcome).
+% This inability to learn speaker identification from the tokenized representations provides strong evidence of the tokenizer's
+% success in decoupling speaker information from speech content, essential for zero-shot synthesis
+% systems where voice characteristics should be controlled independently from speech content,
+% as highlighted in recent works \cite{ju2024naturalspeech3, qin2023openvoice}.
 
 \begin{algorithm}
 \caption{CHASM-TTS Training Algorithm}

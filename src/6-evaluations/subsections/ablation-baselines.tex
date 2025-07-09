@@ -6,20 +6,20 @@
     \resizebox{\linewidth}{!}{
 		\begin{tabular}{lcccc}
 			\toprule
-			\multirow{2}{*}{\textbf{Model}} & \multicolumn{2}{c}{\textbf{\emph{test-en}}} & \multicolumn{2}{c}{\textbf{\emph{test-hard}}} \\
+			\multirow{2}{*}{\textbf{Model}} & \multicolumn{2}{c}{\textbf{\emph{benchmark-easy}}} & \multicolumn{2}{c}{\textbf{\emph{benchmark-hard}}} \\
 			\cmidrule(r){2-3} \cmidrule(r){4-5}
 			& \textbf{WER (\%)~$\downarrow$} & \textbf{SS~$\uparrow$} & \textbf{WER (\%)~$\downarrow$} & \textbf{SS~$\uparrow$} \\
 			\midrule
-			\textbf{Human} & 2.14 & 0.734~(0.742)  & - & - \\
-			\textbf{Vocoder Resyn.} & 2.17 & 0.700 & - & - \\
-			\midrule
+			% \textbf{Human} & 2.14 & 0.734~(0.742)  & - & - \\
+			% \textbf{Vocoder Resyn.} & 2.17 & 0.700 & - & - \\
+			% \midrule
 			\textbf{Seed-TTS}~\cite{anastassiou2024seed} & 2.25 & 0.762  & 7.59 & 0.776 \\
-			\textbf{FireRedTTS}~\cite{guo2024fireredtts} & 3.82 & 0.460~(0.526)  & 17.45 & 0.621~(0.639) \\
-			\textbf{MaskGCT}~\cite{wang2024maskgct} & 2.62 & 0.714~(0.730)  & 10.27 & 0.748~(0.720) \\
+			\textbf{FireRedTTS}~\cite{guo2024fireredtts} & 3.82 & 0.460  & 17.45 & 0.621 \\
+			\textbf{MaskGCT}~\cite{wang2024maskgct} & 2.62 & 0.714  & 10.27 & 0.748 \\
 			\textbf{E2 TTS (32 NFE)}~\cite{eskimez2024e2} & 2.19 & 0.710  & - & - \\
-			\textbf{F5-TTS (32 NFE)}~\cite{chen2024f5} & 1.83 & 0.647~(0.742)  & 8.67 & 0.713~(0.762) \\
+			\textbf{F5-TTS (32 NFE)}~\cite{chen2024f5} & 1.83 & 0.647  & 8.67 & 0.713) \\
 			\midrule
-			\textbf{CHASM-TTS (Linguify)} & 2.57 & 0.652~(0.736)  & 6.83 & 0.724~(0.776) \\
+			\textbf{CHASM-TTS (Linguify)} & 2.57 & 0.652 & 6.83 & 0.724 \\
 			\bottomrule
 		\end{tabular}
 	}

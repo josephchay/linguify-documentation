@@ -1,42 +1,50 @@
 \subsection{Text-to-Speech Architecture}
 \label{subsec:text-to-speech-model}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{3-methodology/figures/pipeline}
-	\caption{Cache-Aware Streaming Modular (CHASM)-TTS Architecture Pipeline.
-        (a) supervised acoustic tokenizer, with dashed components active only during training;
-        (b) unified model handling both text and speech inputs in streaming and non-streaming modes,
-        with dashed arrows indicating autoregressive decoding during inference;
-        (c) causal flow matching framework conditioned on speaker representation $\mathbf{v}$,
-        semantic tokens $\mu$, masked acoustic features $\tilde{X}$, and intermediate latent variable $X_t$.}
-    \label{fig:pipeline}
-\end{figure}
-
-Our TTS architecture separates semantic and acoustic information in speech signals, defining generation as a progressive semantic decoding procedure with gradual incorporation of conditional information. Figure \ref{fig:pipeline} shows the complete architecture trained from scratch.
+Our TTS architecture separates semantic and acoustic information in speech signals, defining generation as a progressive semantic decoding procedure with gradual incorporation of conditional information. 
+Figures \ref{fig:s-tokenizer} and \ref{fig:cache-aware-flow} show the complete architecture trained from scratch.
 
 \subsubsection{Text Autoencoder Tokenizer}
 
 Linguify processes raw text through a BPE-based tokenizer, eliminating the need for phoneme-based frontend models and simplifying preprocessing. The model learns contextual pronunciation end-to-end, with one-to-many tokens masked to prevent excessive pronunciations and reduce data sparsity issues.
 
 \subsubsection{Supervised Semantic Speech Tokenizer}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=3cm, height=7cm]{3-methodology/figures/speech-tokenizaation}
+    \caption{Speech tokenizer, with dashed components active only during training}
+    \label{fig:s-tokenizer}
+\end{figure}
 
-As shown in Figure \ref{fig:pipeline}(a), the system incorporates finite scalar quantization (FSQ) into a SenseVoice-Large ASR encoder. Input speech $X$ passes through Encoder$_1$ (six Transformer blocks with rotary positional embedding) to obtain intermediate representations, which are quantized by the FSQ module before passing through Encoder$_2$ and the ASR Decoder.
+As shown in Figure \ref{fig:s-tokenizer}, the system incorporates discrete scalar quantization into a SenseVoice-Large ASR encoder. 
+Input speech $X$ passes through Encoder$_1$ (six Transformer blocks with rotary positional embedding) to obtain intermediate representations, which are quantized by the DSQ module before passing through Encoder$_2$ and the ASR Decoder.
 
-The FSQ module projects intermediate representations $H$ into a $D$-dimensional low-rank space, quantizes values into $[-K, K]$ range using bounded round operation, then projects back to the original dimension:
+The DSQ module projects intermediate representations $H$ into a $D$-dimensional low-rank space, quantizes values into $[-K, K]$ range using bounded round operation, then projects back to the original dimension:
 
 \begin{align}
-    \bar{H} &= \text{ROUND}(\text{Proj}_{\text{down}}(H)) \\
-    \hat{H} &= \text{Proj}_{\text{up}}(\bar{H})
+    \tilde{H} = \mathrm{QUANTIZE}(\mathrm{Project}_{\mathrm{low}}(H)) \\
+    \hat{H} = \mathrm{Project}_{\mathrm{high}}(\tilde{H})
 \end{align}
 
 Speech token $\mu_i$ is obtained by calculating the index in a $(2K + 1)$-ary system:
 
 \begin{equation}
-    \mu_i = \sum_{j=0}^{D-1} \bar{h}_{i,j} \cdot (2K + 1)^j
+    \tau_i = \sum_{j=0}^{D-1} \tilde{h}_{i,j} \cdot (2K + 1)^j
 \end{equation}
 
 This tokenizer operates at 25 Hz, producing 25 speech tokens per second.
+
+\subsubsection{Casual Flow Matching}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{3-methodology/figures/cache-aware-flow}
+	\caption{Cache-Aware Streaming Modular (CHASM)-TTS Architecture Pipeline. Causal flow matching framework conditioned on vector representation,
+        and timestep}
+    \label{fig:cache-aware-flow}
+\end{figure}
+
+Figure \ref{fig:cache-aware-flow} shows a causal flow matching framework that processes speech through multiple hierarchical stages, beginning with input tokens and reference tokens that feed into a Lookahead Pre-Convolutional Layer. The architecture then progresses through an Upsampling Transformer and Transformer Encoder to generate upsampled tokens, which are subsequently processed by a Causal Conv-Transformer UNet conditioned on both vector representations and timestep parameters. This UNet component, marked with 't' (time step parameter) and 'v' (velocity field), implements the core flow matching mechanism that enables progressive transformation from noisy input to clean, high-quality mel spectrograms. The system's causal design ensures that processing doesn't rely on future information, maintaining real-time capabilities essential for interactive conversational AI applications. The final output demonstrates the system's ability to generate enhanced mel spectrograms with improved temporal resolution and spectral clarity, supporting the paper's goal of achieving streaming speech synthesis with quality parity to offline systems while maintaining minimal latency.
 
 \subsubsection{Unified Text-Speech Language Model}
 

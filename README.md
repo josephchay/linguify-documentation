@@ -1,10 +1,6 @@
-# Linguify Documentation - Developing Intelligent Agents
+# Conference Paper Documentation LaTeX Template
 
----
-
-## Overview
-
-This is the research [documentation](src/thesis.pdf) for the [Soundsation](https://github.com/Soundsation/pipeline) architecture and pipeline project.
+# _Sample: Linguify - Developing Intelligent Agents_
 
 ## Development
 
